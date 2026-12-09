@@ -1,0 +1,26 @@
+:root {
+  font-family: 'Segoe UI Variable', 'Segoe UI', Arial, sans-serif;
+  color: #173149;
+  background: #e9f2f5;
+  font-synthesis: none;
+  text-rendering: optimizeLegibility;
+  -webkit-font-smoothing: antialiased;
+}
+
+* {
+  box-sizing: border-box;
+}
+
+body {
+  min-height: 100vh;
+  margin: 0;
+  background:
+    radial-gradient(circle at 9% 10%, #d4eced 0, transparent 38%),
+    radial-gradient(circle at 93% 87%, #d3e5ef 0, transparent 35%), #e9f2f5;
+}
+
+button,
+input,
+select {
+  font: inherit;
+}
