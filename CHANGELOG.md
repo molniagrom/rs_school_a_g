@@ -1,5 +1,17 @@
 # Decision log — Weather Dashboard (Task 1)
 
+## 2026-12-10 — Behavioral verification and project checks
+
+- **Did:** Audited existing tests against task requirements. Added tests for immutable submitted city/units while editing the draft, replacing a saved city with new weather and units, deletion surviving remount, recovery after failed storage writes, uncached-city refresh with zero temperature, malformed API payloads, and invalid JSON. Added a global fetch guard so unmocked calls fail tests instead of reaching the network, and isolated browser storage between tests. Coverage now explicitly includes application source and excludes test fixtures.
+- **Options considered:** Add tests for missing observable behavior rather than duplicate existing assertions or chase an arbitrary coverage number. Keep Vitest fetch mocks instead of adding another dependency.
+- **Decision & justification:** The student approved the fifth-stage plan and requested implementation, project checks, and adversarial review with fixes.
+- **Concepts explained:** Coverage shows executed code; behavioral assertions establish what the user should observe. A network guard also catches requests whose errors are swallowed by application handlers.
+- **Browser validation:** Live Open-Meteo search for Chisinau, match selection, current weather, saving, refetch, reload restoration, section-error recovery, removal and reload all passed. At a 320 px viewport the document had no horizontal overflow; keyboard activation of the test-error and retry buttons worked.
+- **Adversarial review:** Rechecked stale responses, unit changes during a pending search, duplicate replacement, storage read/write failures, recovery boundaries, API schema failures, and test isolation. Closed test-infrastructure gaps (unmocked network and fixture inclusion in coverage); no new application defect was confirmed in tested scenarios.
+- **Skills used:** frontend-development, code-reviewer.
+- **Validation:** All 57 tests in 11 files passed. Coverage: statements 99.06%, branches 95.55%, functions 100%, lines 99.47%. Lint, formatting, production build, harness, and diff checks passed. The full report is in `docs/VERIFICATION.md`.
+- **TODO:** Deployment and PR submission.
+
 ## 2026-12-10 — Section error boundaries
 
 - **Did:** Implemented separate class error boundaries around search and saved locations, with readable fallbacks, diagnostics, local retry, and demonstration render-error buttons.
