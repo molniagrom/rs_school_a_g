@@ -1,5 +1,13 @@
 # Decision log — Weather Dashboard (Task 1)
 
+## 2026-12-10 — Application README
+
+- **Did:** Replaced starter-focused README content with the implemented dashboard features, setup commands, modular structure, state and persistence overview, test commands, verified coverage, and submission instructions.
+- **Options considered:** Retain template onboarding or document the current application with links to the existing course references.
+- **Decision & justification:** The student requested updating the README to describe the completed application, local startup, and deployment link.
+- **Concepts explained:** A production build and local preview do not publish the application. Coverage figures are a dated verification result.
+- **TODO:** Add the verified live demo URL after deployment and include it in the pull request description.
+
 ## 2026-12-10 — Behavioral verification and project checks
 
 - **Did:** Audited existing tests against task requirements. Added tests for immutable submitted city/units while editing the draft, replacing a saved city with new weather and units, deletion surviving remount, recovery after failed storage writes, uncached-city refresh with zero temperature, malformed API payloads, and invalid JSON. Added a global fetch guard so unmocked calls fail tests instead of reaching the network, and isolated browser storage between tests. Coverage now explicitly includes application source and excludes test fixtures.

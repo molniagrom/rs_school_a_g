@@ -1,150 +1,111 @@
-# RS React — Task 1 starter (Functional Components, State & Testing)
+# Weather Dashboard
 
-A pre-configured starter for **Task 1** of the RS School React course (AI era). You build a small
-**Weather Dashboard** using React function components, hooks, an Error Boundary, and unit tests —
-**with an AI assistant coaching you**, not writing it for you.
+A weather dashboard built for RS School React Task 1 — Functional Components, State & Testing.
+Search for a city, choose a matching location, check its current weather, and keep saved cities
+available across page reloads.
 
-- 📋 **What to build:** [`docs/TASK.md`](./docs/TASK.md) — full requirements, feature/points breakdown, penalties.
-- 📚 **What to read:** [`docs/`](./docs/) — the task spec plus curated theory ([`docs/hooks.md`](./docs/hooks.md))
-  and an index ([`docs/README.md`](./docs/README.md)) mapping each decision to its reading.
-- 🤖 **How the AI must help you:** [`CLAUDE.md`](./CLAUDE.md) — the coaching contract (canonical).
-- 📝 **Your decision log:** [`CHANGELOG.md`](./CHANGELOG.md) — **mandatory** (missing = -90 points).
+**Live demo:** Pending deployment. Add the verified URL here and to the pull request description before submission.
 
-## How to use this repo
+## Features
 
-1. **Create your own repository from the `rs-react-setup` template:** on GitHub, click **Use this template →
-   Create a new repository**, and tick **Include all branches** — otherwise you only get `main`.
-2. **Clone your repository**, then create your working branch **from this module's branch**:
+- Search for cities using Open-Meteo and choose from up to 100 matches with region and country.
+- Select metric (°C) or imperial (°F) units for each search. Editing the form does not change an already submitted request.
+- View current temperature and weather conditions, with loading indicators, readable errors, and retry controls.
+- Save locations, refresh each city independently, or remove it. Saving the same city again updates its existing card, including weather and units.
+- Restore saved cities and cached weather from localStorage. Storage failures display a message while the in-memory list remains usable.
+- Recover search and saved-location sections independently through Error Boundaries. Each section includes a test-error button and a **Try again** action.
+- Cancel obsolete requests when a search changes, a saved card is removed or replaced, or its section unmounts.
 
-   ```sh
-   git switch functional-components
-   git switch -c functional-components_your-github-account
-   pnpm install
-   ```
+The app uses the public Open-Meteo Geocoding and Forecast APIs. No API key, registration, backend,
+or environment variables are required. Weather requests need an internet connection.
 
-3. Work on your branch, commit, and push it to **your** repository.
-4. **Open a pull request from your branch into `functional-components`** in your repository. That PR is what gets
-   reviewed.
+## Run locally
 
-### Branch rules
-
-- Working branches are named **`{module_name}_{github_account}`** — here
-  `functional-components_your-github-account`, created from `functional-components`.
-- **Pull requests go into the module branch (`functional-components`) only — never into `main`.**
-- Don't merge one module's work into another module's branch; each module starts from its own branch.
-
-## Prerequisites
-
-- **Node.js 24** (LTS) — the version CI uses. `.nvmrc` pins it, so `nvm use` / `fnm use` picks it up.
-- **pnpm** — install it once with `corepack enable` or from <https://pnpm.io/installation>. Other package
-  managers are blocked (`only-allow pnpm`).
-- **LF line endings** — `.gitattributes` makes Git check files out with LF on every OS, which the
-  formatter expects. If your files were checked out before it was added (e.g. on Windows, where
-  `pnpm format` then flags every file), commit your work and re-checkout once:
-  `git rm --cached -r -q . && git reset --hard`.
-
-## Quick start
+Requirements: **Node.js 24** (see `.nvmrc`) and **pnpm 12.4.1** (see `package.json`).
 
 ```sh
-pnpm install     # install dependencies + set up Husky hooks
-pnpm dev         # start Vite dev server
-pnpm test        # run Vitest once
-pnpm coverage    # run tests with coverage (statements >= 80% required)
-pnpm lint        # Oxlint
-pnpm format      # Oxfmt (check); pnpm format:fix to write
-pnpm build       # type-check + production build
+git clone https://github.com/molniagrom/rs_school_a_g.git
+cd rs_school_a_g
+git switch functional-components_molniagrom
+pnpm install --frozen-lockfile
+pnpm dev
 ```
 
-## What's already set up
+Open the local URL printed by Vite in the terminal.
 
-- **Vite + React 19 + TypeScript** (`strict`, no `any`, no `ts-ignore`).
-- **Oxlint** (`.oxlintrc.json` — recommended + React/TypeScript/jsx-a11y) as the linter.
-- **Oxfmt** (`.oxfmtrc.json`) as the formatter — one unified oxc toolchain with Oxlint.
-- **Vitest + React Testing Library + jsdom + jest-dom** with a coverage gate (a smoke test is included
-  in `src/App.test.tsx` — replace it with real behavior tests).
-- **Husky** hooks: pre-commit runs `verify:harness` + `lint` + `format`, pre-push runs
-  `verify:harness` + `test`.
-- **Per-assistant enforcement hooks** (on top of the instruction files below):
-  - **Claude Code** (`.claude/settings.json`): starts in **plan mode**, uses the course's **Coach** output
-    style (`.claude/output-styles/coach.md`, part of the system prompt), and a `UserPromptSubmit` hook
-    re-states the coaching contract each turn. Personal overrides go in `.claude/settings.local.json` (git-ignored).
-  - **Codex** (`.codex/config.toml`): a `UserPromptSubmit` hook re-injects the same contract every turn
-    (runs once you _trust_ the project in Codex).
-  - **Cursor** (`.cursor/hooks.json`): the contract is always applied via `.cursor/rules/coaching.mdc`;
-    a `beforeSubmitPrompt` hook additionally **blocks** if the instruction files have been stripped.
-- **Coaching skills** (`.claude/skills/`, mirrored to `.agents/skills/`) — see [below](#coaching-skills).
-- **Playwright MCP, opt-in** (`.mcp.json`, `.cursor/mcp.json`, `.codex/config.toml`) — see
-  [below](#browser-mcp-playwright-opt-in).
-- Optional: add **MSW** yourself if you prefer it over Vitest mocks for the network layer.
+To build and inspect the production bundle locally:
 
-## Working with your AI assistant
-
-Whichever assistant you use follows the **same** coaching rules. **[`AGENTS.md`](./AGENTS.md) is the
-cross-tool standard baseline** — the open [agents.md](https://agents.md) convention read by Codex, OpenCode,
-Kiro, Windsurf, Amazon Q, Aider, Gemini, Zed, VS Code, and more. The other files below carry the **same full
-rules** (not pointers) as redundancy for assistants that prefer their own file:
-
-| Assistant                   | Instruction file                  |
-| --------------------------- | --------------------------------- |
-| **Any tool / the standard** | `AGENTS.md`                       |
-| Claude                      | `CLAUDE.md` (canonical source)    |
-| GitHub Copilot              | `.github/copilot-instructions.md` |
-| Gemini                      | `GEMINI.md`                       |
-| Cursor                      | `.cursor/rules/coaching.mdc`      |
-
-**Using another assistant?** Whatever tool you use, point it at **`AGENTS.md`** (or `CLAUDE.md`) — the same
-coaching rules apply no matter which file loaded. Convenience hooks (plan-mode default, a per-turn reminder,
-a tamper tripwire) ship for Claude/Codex/Cursor, but the rules **don't depend on them**.
-
-The assistant will: **not** write the whole app; ask you to **plan first**; at each decision point lay out
-the **options + the criteria to weigh them + what to read** in `docs/`, then let **you choose and justify**
-(it will decline "just build it" **and** "which is better? / you decide" — it won't hand you the pick); and
-record every decision in `CHANGELOG.md`. You own the code and must be able to explain every line.
-
-> This repo ships a **coaching-harness integrity check** (`pnpm verify:harness`, run by the Husky hooks
-> and CI): it confirms the instruction files and the in-code `AI-COACH-RULES` notes are present. Removing
-> them is not the assignment — the check will fail your commit, and it's visible in review.
-
-## Coaching skills
-
-Slash-command helpers that **coach, never implement** — they report findings, point to the reading and ask
-you questions; you make the changes. You run them on purpose (`/review`, `/quiz-me`, …); the AI can suggest
-them but never triggers them by itself.
-
-| Always available      | What it does                                                                   |
-| --------------------- | ------------------------------------------------------------------------------ |
-| `/explain [concept]`  | Explains a concept with a small example unrelated to your task + where to read |
-| `/options [decision]` | Options + criteria + reading for a decision — you pick                         |
-| `/review [path]`      | Findings on your changes (severity, rule, reading) — no rewrites               |
-| `/test-ideas`         | Behaviors worth testing (Given/When/Then) — no test code                       |
-| `/debug-coach`        | Hypotheses + what to inspect — not the fix                                     |
-| `/quiz-me`, `/defend` | Self-check and a mock cross-check on your own code                             |
-| `/log-decision`       | Drafts the `CHANGELOG.md` entry from **your** words                            |
-
-**Topic skills** (`/hooks-review`, `/routing-review`, `/state-review`, `/query-review`, `/a11y-review`,
-`/composition-review`, `/forms-review`, `/perf-review`, `/rsc-review`, `/e2e-review`) are switched on per task
-in `.claude/settings.json` → `skillOverrides`. Turn on others for yourself in the git-ignored
-`.claude/settings.local.json`:
-
-```json
-{ "skillOverrides": { "a11y-review": "on" } }
+```sh
+pnpm build
+pnpm preview
 ```
 
-Skills used for a step are noted in `CHANGELOG.md`. Assistants other than Claude Code read the same skills
-from `.agents/skills/`; the coaching rules are written into each skill, so they apply there too.
+The build output is written to `dist/`. `pnpm preview` serves that output locally; publishing the
+app to a hosting provider is a separate step.
 
-## Browser MCP (Playwright, opt-in)
+## Stack and structure
 
-Lets your assistant **open the running app** to inspect it — accessibility tree, console, network — so it can
-help you debug and explore role-based locators. It is **off until you enable it**, pinned to one version,
-headless, and configured with `--codegen none`.
+React, TypeScript, Vite, CSS Modules, Vitest, React Testing Library, Oxlint, Oxfmt, and Husky.
+The application uses a modular structure:
 
-- **Claude Code:** asks for approval the first time (`.mcp.json`).
-- **Cursor:** enable `playwright` under _Settings → MCP_ (`.cursor/mcp.json`).
-- **Codex:** shipped with `enabled = false`; run `codex -c mcp_servers.playwright.enabled=true` to opt in.
-- **VS Code / Copilot:** discovers `.mcp.json` in trusted workspaces; disable it for yourself via
-  _MCP: List Servers_.
+```text
+src/
+  app/                       Dashboard composition, section boundaries, and app-level tests
+  modules/
+    weather-search/          City search, weather API, request lifecycle, and result UI
+    saved-locations/         Saved-city reducer, storage validation, per-card refresh, and list UI
+  shared/
+    lib/                     useLocalStorage and temperature helpers
+    ui/error-boundary/       Reusable class Error Boundary and recovery UI
+```
 
-> It will **not write your E2E tests** — those are graded work. Playwright's test agents
-> (`npx playwright init-agents`: planner / generator / healer) are not allowed here, and the harness check
-> fails if their files appear.
+The search form owns its draft with `useState`. Submitted searches and per-city refreshes run
+through `useEffect` with cancellation and stale-response guards. A pure `useReducer` manages saved
+locations and their request states. The reusable `useLocalStorage` hook handles persistence;
+cached temperatures are stored in Celsius and converted to each card's selected display units.
+
+## Tests and checks
+
+| Command               | Purpose                                                          |
+| --------------------- | ---------------------------------------------------------------- |
+| `pnpm test`           | Run all tests once                                               |
+| `pnpm test:watch`     | Run tests in watch mode                                          |
+| `pnpm coverage`       | Run tests with coverage checks and an HTML report in `coverage/` |
+| `pnpm lint`           | Check code with Oxlint                                           |
+| `pnpm format`         | Check formatting with Oxfmt                                      |
+| `pnpm format:fix`     | Apply formatting                                                 |
+| `pnpm build`          | Type-check and build for production                              |
+| `pnpm verify:harness` | Check course instruction files and source markers                |
+
+Tests cover form behavior, API validation, request cancellation, reducer transitions, persistence,
+storage failures, independent section recovery, and complete dashboard flows. Network calls are
+mocked; a default fetch guard fails tests that attempt an unmocked request.
+
+As of the verification on **2026-12-10**, all **57 tests in 11 files** passed:
+
+| Coverage metric | Result |
+| --------------- | ------ |
+| Statements      | 99.06% |
+| Branches        | 95.55% |
+| Functions       | 100%   |
+| Lines           | 99.47% |
+
+Configured coverage minimums are 80% for statements and lines, and 50% for branches and functions.
+See [the verification report](./docs/VERIFICATION.md) for scope, live-browser checks, and limitations.
+
+Husky runs harness, lint, and formatting checks before commits, and harness checks and tests before
+pushes. GitHub Actions runs harness, lint, formatting, coverage, and build checks on pushes.
+
+## Course documentation and submission
+
+- [Task requirements and scoring](./docs/TASK.md)
+- [Decision log](./CHANGELOG.md)
+- [Verification and review report](./docs/VERIFICATION.md)
+- [Theory and reference index](./docs/README.md)
+- [Hooks reading](./docs/hooks.md)
+
+The repository retains the course's AI coaching instructions in `AGENTS.md`, `CLAUDE.md`, and their
+mirrors. The student owns the submitted code and must be able to explain its behavior and design decisions.
+
+The working branch is `functional-components_molniagrom`. Submit a pull request into
+**`functional-components`**, with the deployed application URL in its description.
