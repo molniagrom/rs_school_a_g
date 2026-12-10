@@ -253,3 +253,11 @@
 - **Concepts explained:** The deployment waits for the build and checks to pass. Publishing runs after a push to the working branch; it does not require merging the course PR.
 - **Validation:** All 57 tests passed with 99.06% statement coverage; lint, formatting, harness verification, production build, and diff checks passed. Applied formatting only to the concurrently edited global stylesheet after Oxfmt flagged it. Workflow execution and environment permissions still need confirmation on GitHub.
 - **TODO:** Commit and push the workflow, confirm the GitHub Actions deployment, verify the published site, and add its confirmed URL to the README and PR.
+
+## 2026-12-10 — Use the existing course Pages publisher
+
+- **Did:** Investigated the failed dashboard deployment and found the existing `.github/workflows/pages.yml` on `main`. It publishes course modules after successful push CI runs, builds with a module-specific base path, and preserves other modules. Removed the redundant working-branch `deploy.yml` added in the previous step.
+- **Options considered:** Allow two publishers to overwrite the same Pages site or retain the existing course publisher. The existing publisher already completed successfully for commit `9565051`.
+- **Decision & justification:** The student reported a deployment failure and requested help diagnosing it. The dashboard publisher was rejected by environment branch rules; the existing course publisher successfully deployed the same revision. Removing the redundant workflow resolves the conflicting publication paths without changing environment protection.
+- **Concepts explained:** Successful CI triggers the course publisher from `main`; it checks out the working-branch revision and publishes this task under `/rs_school_a_g/functional-components/`. This does not merge task code into `main`. The build command overrides the Vite base path for the module URL.
+- **TODO:** Commit and push the redundant-workflow removal, verify application behavior at the module URL, and use that URL in the README and PR.
