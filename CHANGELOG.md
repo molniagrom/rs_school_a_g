@@ -1,70 +1,114 @@
 # Decision log — Weather Dashboard (Task 1)
 
-## 2026-12-09 — Источник погодных данных
+## 2026-12-09 — Weather data source
 
-- **Did:** Выбран источник данных для поиска города и получения текущей погоды; реализация ещё не начата.
-- **Options considered:** Open-Meteo, другое публичное API без ключа, локальные данные. Критерии: доступ к данным без регистрации, поиск координат, поддержка единиц измерения и обработка ошибок. Изучены `docs/TASK.md` и документация Open-Meteo.
-- **Decision & justification:** Выбрано Open-Meteo: «это публичное API не требует API-ключа и регистрации. Это позволяет сразу сосредоточиться на основах React, управлении состоянием и тестировании, не тратя время на настройку бэкенда или безопасное хранение секретных ключей».
-- **Concepts explained:** Для поиска города используется Geocoding API, для получения погоды по координатам — Forecast API.
-- **TODO:** Согласовать модель состояния, поток запросов и стратегию тестирования перед реализацией.
+- **Did:** Selected a data source for city search and current weather; implementation had not started yet.
+- **Options considered:** Open-Meteo, another public API without a key, or local data. Criteria: access without registration, coordinate lookup, unit support, and error handling. Reviewed `docs/TASK.md` and the Open-Meteo documentation.
+- **Decision & justification:** Chose Open-Meteo: “It is a public API that does not require an API key or registration. This lets us focus on React fundamentals, state management, and testing instead of backend setup or secret-key storage.”
+- **Concepts explained:** The Geocoding API is used to find a city; the Forecast API is used to retrieve weather by coordinates.
+- **TODO:** Agree on the state model, request flow, and testing strategy before implementation.
 
-## 2026-12-09 — Состояние сохранённых городов
+## 2026-12-09 — Saved-location state
 
-- **Did:** Выбран инструмент для управления списком сохранённых городов и состоянием запросов каждого элемента; код ещё не изменён.
-- **Options considered:** `useState` и `useReducer`. Критерии: согласованность добавления, удаления и обновления элементов, переходы `idle → loading → success/error`, возможность отдельно тестировать обновление состояния. Чтение: `docs/hooks.md` → Basic Hooks (`useState`) и Advanced Hooks (`useReducer`).
-- **Decision & justification:** Выбран `useReducer`: «Сам редьюсер `(state, action) => nextState` уже является чистой функцией: его можно напрямую тестировать в Vitest на всех переходах `idle → loading → success/error` и операциях со списком без рендера компонентов. Жизненный цикл запроса для конкретного элемента описывается явными переходами внутри редьюсера по типу события (`FETCH_START`, `FETCH_SUCCESS`, `FETCH_ERROR`). Проще гарантировать, что при переходе в `loading` или `success` состояние элемента обновляется целостно. Все операции оформляются как именованные действия (actions): добавление города, удаление, запуск обновления (`refetch`), запись результата или ошибки. Переходы состояния собраны в одном месте — в чистой функции-редьюсере».
-- **Concepts explained:** Редьюсер возвращает новое состояние без побочных эффектов; именованные действия описывают операции со списком и переходы запроса.
-- **TODO:** Определить состав компонентов и границы состояния, затем реализовать редьюсер и проверить его переходы тестами.
+- **Did:** Selected the tool for managing the saved-location list and each item's request state; no code changed yet.
+- **Options considered:** `useState` and `useReducer`. Criteria: consistency of adding, removing, and updating items; `idle → loading → success/error` transitions; and the ability to test update logic separately. Reading: `docs/hooks.md` → Basic Hooks (`useState`) and Advanced Hooks (`useReducer`).
+- **Decision & justification:** Chose `useReducer`: “The reducer `(state, action) => nextState` is already a pure function, so it can be tested directly in Vitest for all `idle → loading → success/error` transitions and list operations without rendering components. The request lifecycle for one item is described by explicit reducer events (`FETCH_START`, `FETCH_SUCCESS`, `FETCH_ERROR`). This makes it easier to update an item's state consistently when it enters `loading` or `success`. All operations are named actions: add a city, remove it, start a refetch, and record a result or error. The transitions are collected in one pure reducer.”
+- **Concepts explained:** A reducer returns new state without side effects; named actions describe list operations and request transitions.
+- **TODO:** Define component and state boundaries, then implement the reducer and test its transitions.
 
-## 2026-12-09 — Состояние формы поиска
+## 2026-12-09 — Search-form state
 
-- **Did:** Определена граница между черновиком формы и активным запросом; реализация этого шага ещё не начата.
-- **Options considered:** Хранить `query` и `units` в `SearchBar` или в `App`. Критерии: какие компоненты используют черновик, когда должен запускаться запрос и сколько пропсов требуется форме. Чтение: `docs/hooks.md` → Basic Hooks (`useState`).
-- **Decision & justification:** Черновик остаётся в `SearchBar`, а при отправке `{ query, units }` передаётся в `App`: «пока пользователь печатает город или переключает единицы, перерисовывается только `SearchBar`»; `useEffect` в `App` реагирует на отправку формы, а форме достаточно одного колбэка `onSearch`.
-- **Concepts explained:** Черновик ввода и активный запрос — разные состояния; отправка формы фиксирует значения для запроса.
-- **Skills used:** frontend-development.
-- **TODO:** Добавить форму и область результата; затем подключить запрос погоды через `useEffect`.
+- **Did:** Defined the boundary between the form draft and the active request; implementation had not started yet.
+- **Options considered:** Keep `query` and `units` in `SearchBar` or in `App`. Criteria: which components use the draft, when the request should start, and how many props the form needs. Reading: `docs/hooks.md` → Basic Hooks (`useState`).
+- **Decision & justification:** Keep the draft in `SearchBar` and pass `{ query, units }` to `App` on submit: “While the user types a city or changes units, only `SearchBar` needs to re-render”; `useEffect` in `App` reacts to the submitted request, and the form needs only one `onSearch` callback.
+- **Concepts explained:** The input draft and active request are different states; form submission captures the values for a request.
+- **TODO:** Add the form and result area, then connect the weather request through `useEffect`.
 
-## 2026-12-09 — Первый срез поиска
+## 2026-12-09 — Initial search slice
 
-- **Did:** Добавлена контролируемая форма с выбором единиц и сообщением для ввода из пробелов. `SearchBar` передаёт `{ query, units }` только при отправке, а `App` хранит активный запрос и показывает его в области результата.
-- **Options considered:** Граница состояния формы между `SearchBar` и `App` рассмотрена в записи выше; при проверке формы сопоставлены браузерная обязательность поля и явная обработка ввода из пробелов.
-- **Decision & justification:** Реализована выбранная студентом граница: черновик находится в `SearchBar`, а отправленное значение — в `App`, чтобы редактирование формы не запускало погодный запрос.
-- **Concepts explained:** Контролируемый ввод, отправка формы, локальная ошибка валидации и активный запрос.
+- **Did:** Added a controlled form with a unit selector and a message for whitespace-only input. `SearchBar` sends `{ query, units }` only on submit; `App` stores the active request and displays it in the result area.
+- **Options considered:** The form-state boundary was covered by the previous entry; form validation compared browser-required input with explicit whitespace handling.
+- **Decision & justification:** Implemented the student's selected boundary: the draft stays in `SearchBar`, while the submitted value is stored in `App` so editing the form does not start a weather request.
+- **Concepts explained:** Controlled input, form submission, local validation error, and active request.
 - **Skills used:** frontend-development, react-best-practices.
-- **TODO:** Подключить Geocoding и Forecast API через `useEffect`; определить поведение неоднозначного поиска города и стратегию тестирования.
+- **TODO:** Connect the Geocoding and Forecast APIs through `useEffect`; define behavior for ambiguous city searches and the testing strategy.
 
-## 2026-12-09 — Черновые стили экрана
+## 2026-12-09 — Initial screen styling
 
-- **Did:** Добавлены адаптивные стили для заголовка, формы поиска, области результата, состояния ошибки и фокуса с клавиатуры. Оформление проверено в браузере на широком экране и при ширине 768, 390 и 320 px; устранена горизонтальная прокрутка и обрезание единиц измерения на 320 px.
-- **Options considered:** Готового дизайн-референса в проекте нет; при оформлении учитывались читаемость, контраст, ширина полей и кнопки, мобильная компоновка и возможность расширить экран погодными данными.
-- **Decision & justification:** Unresolved (not student's call) — студент попросил «накинь пожалуйста стилей», но не выбирал конкретную палитру или композицию; текущий вариант является черновым оформлением по этому запросу.
-- **Concepts explained:** Стили привязаны к существующим семантическим секциям; для динамической ошибки сохранено место, чтобы форма не прыгала при её появлении.
+- **Did:** Added responsive styles for the header, search form, result area, error state, and keyboard focus. Checked the layout at wide, 768, 390, and 320 px widths; removed horizontal overflow and unit-selector clipping at 320 px.
+- **Options considered:** There was no ready-made design reference; readability, contrast, field and button widths, mobile layout, and future weather data were considered.
+- **Decision & justification:** Unresolved (not student's call) — the student asked to “add some styles” without choosing a palette or composition, so this is a draft visual direction.
+- **Concepts explained:** Styles are attached to semantic sections; the error area keeps its space so the form does not jump when an error appears.
 - **Skills used:** frontend-design.
-- **TODO:** При появлении погодных данных оформить состояния загрузки, успешного ответа и ошибки; при желании студента уточнить визуальное направление.
+- **TODO:** Style loading, success, and error states once weather data is displayed; refine the visual direction if the student wants to.
 
-## 2026-12-09 — CSS Modules для компонентов
+## 2026-12-09 — CSS Modules for components
 
-- **Did:** Стили экрана перенесены в `App.module.css`, стили формы — в `SearchBar.module.css`; общие правила страницы вынесены в `global.css`. Старый `styles.css` удалён. Внешний вид на широком экране и при 320 px, включая сообщение об ошибке, проверен в браузере.
-- **Options considered:** Единый глобальный файл стилей и CSS Modules для каждого компонента; при разделении учтены область действия селекторов и правила, которым нужен глобальный охват (`body`, сброс размеров, шрифт элементов формы).
-- **Decision & justification:** Студент выбрал CSS Modules прямым запросом «сделай module css»; обоснование этого выбора не запрашивалось (Unresolved — not student's call).
-- **Concepts explained:** Классы из CSS Modules импортируются объектом в компонент; базовые стили документа остаются глобальными.
+- **Did:** Moved screen styles to `App.module.css`, form styles to `SearchBar.module.css`, and document-wide rules to `global.css`. Removed the old `styles.css`. Checked the wide layout and 320 px layout, including the error message.
+- **Options considered:** One global stylesheet or CSS Modules per component; the split considered selector scope and rules that need global reach (`body`, box sizing, and form-element fonts).
+- **Decision & justification:** The student chose CSS Modules by directly asking “make it module CSS”; a separate justification was not requested (Unresolved — not student's call).
+- **Concepts explained:** CSS Module classes are imported as an object; document-level rules remain global.
 - **Skills used:** frontend-design.
-- **TODO:** Продолжить функциональность Weather Dashboard; при добавлении новых компонентов хранить их локальные стили рядом с компонентом.
+- **TODO:** Continue the Weather Dashboard functionality; keep new component styles next to their components.
 
-## 2026-12-09 — Тип события отправки формы
+## 2026-12-09 — Form submit event type
 
-- **Did:** В `SearchBar` устаревший `FormEvent<HTMLFormElement>` заменён на `SubmitEvent<HTMLFormElement>` без изменения поведения формы.
-- **Options considered:** Оставить устаревший `FormEvent`, использовать общий `SyntheticEvent` или точный `SubmitEvent`; проверены установленные типы React и тип обработчика `onSubmit`.
-- **Decision & justification:** Использован `SubmitEvent`, поскольку `onSubmit` в текущем `@types/react` ожидает `SubmitEventHandler`, а `FormEvent` помечен как устаревший. Исправление выполнено после замечания студента.
-- **Concepts explained:** Тип события выбирается по конкретному обработчику; для отправки формы используется `SubmitEvent`.
-- **TODO:** Продолжить функциональные шаги задания.
+- **Did:** Replaced the deprecated `FormEvent<HTMLFormElement>` in `SearchBar` with `SubmitEvent<HTMLFormElement>` without changing behavior.
+- **Options considered:** Keep the deprecated `FormEvent`, use a generic `SyntheticEvent`, or use the precise `SubmitEvent`; checked the installed React types and the `onSubmit` handler type.
+- **Decision & justification:** Used `SubmitEvent` because the current `@types/react` expects `SubmitEventHandler`, while `FormEvent` is deprecated. The fix followed the student's report.
+- **Concepts explained:** Choose an event type for the specific handler; form submission uses `SubmitEvent`.
+- **TODO:** Continue the functional steps.
 
-## 2026-12-09 — Декомпозиция App
+## 2026-12-09 — App decomposition
 
-- **Did:** Секции поиска и результата вынесены из `App` в `SearchPanel` и `WeatherResult`; состояние отправленного запроса осталось в `App`. Разметка, стили и поведение сохранены.
-- **Options considered:** Оставить секции внутри `App` или выделить их в компоненты с явными пропсами; оценивались размер `App` и граница ответственности за состояние.
-- **Decision & justification:** Студент попросил декомпозировать и рефакторить `App.tsx`; отдельного обоснования выбора границ компонентов не дал.
-- **Concepts explained:** `App` передаёт `onSearch` в секцию поиска, а отправленный запрос — в секцию результата.
+- **Did:** Moved the search and result sections from `App` into `SearchPanel` and `WeatherResult`; submitted-request state stayed in `App`. Markup, styling, and behavior were preserved.
+- **Options considered:** Keep sections inside `App` or extract components with explicit props; evaluated `App` size and state ownership.
+- **Decision & justification:** The student asked to decompose and refactor `App.tsx`; no separate rationale for the component boundaries was provided.
+- **Concepts explained:** `App` passes `onSearch` to the search section and the submitted request to the result section.
 - **Skills used:** frontend-development.
-- **TODO:** Подключить погодный запрос и заменить временное сообщение реальными состояниями результата.
+- **TODO:** Connect the weather request and replace the temporary result message with real states.
+
+## 2026-12-09 — Choosing a city from matches
+
+- **Did:** Refined the search plan: after Geocoding responds, show matching cities with region and country; request weather only after the user selects a city.
+- **Options considered:** Automatically use the first result or show a list of matches; compared selection accuracy and interface size, and reviewed the Open-Meteo Geocoding API documentation.
+- **Decision & justification:** The student chose a list: “we need to give our user a wide choice.”
+- **Concepts explained:** Coordinate lookup and weather retrieval are two sequential stages; one search can return multiple cities.
+- **Skills used:** frontend-development.
+- **TODO:** Implement the matches list, city selection, weather request, loading and error states, stale-request cancellation, and tests.
+
+## 2026-12-09 — City search and current weather
+
+- **Did:** Connected the Open-Meteo Geocoding and Forecast APIs. Form submission now shows up to 100 matches with region and country; weather loads after a city is selected. Added loading, empty, error, retry, stale-request cancellation, responsive list styling, and network-mocked tests.
+- **Options considered:** Automatically use the first result or let the user choose from a list; compared accuracy and choice. For stale requests, considered `AbortController` cancellation and ignoring late responses. Reading: `docs/hooks.md` → `useEffect`.
+- **Decision & justification:** The student chose a matches list: “we need to give our user a wide choice.” Requests start only after form submission and selection of a specific city, following the previously selected state boundary.
+- **Concepts explained:** `useEffect` cancels a request when its dependency changes or the component unmounts; an aborted response cannot update the screen.
+- **Skills used:** frontend-development.
+- **TODO:** Add saved locations with `useReducer`, individual refetch, persistence, and the remaining tests.
+
+## 2026-12-09 — Adversarial review of the first two stages
+
+- **Did:** Reviewed edge cases and fixed: missing custom feedback for an empty field, numeric weather-code display, loss of valid matches when one API record was incomplete, and an overly broad live region around a list of up to 100 cities. Added regression tests for these cases and unmount cancellation.
+- **Options considered:** Native `required` validation or one explicit form check; numeric WMO code or a readable description; reject the entire Geocoding response or preserve usable records; announce the whole section or a short status. Criteria were message clarity, result preservation, and accessibility.
+- **Decision & justification:** The student requested an adversarial review and fixes. No separate student rationale was requested for each implementation fix; the existing state boundary and matches-list choice were preserved.
+- **Concepts explained:** Native validation can stop submission before the React handler; external API data must be narrowed before use; a live region should announce a short status rather than a long list.
+- **Skills used:** code-reviewer, frontend-development.
+- **TODO:** Check the interface with the live API in a browser when network access is available, then move to saved locations.
+
+## 2026-12-09 — App and SearchBar decomposition
+
+- **Did:** Moved the search workflow from `App` into `useWeatherSearch`: state, Open-Meteo effects, retry, and request cancellation now live in one testable hook. Split form markup into `CityField`, `UnitsField`, and `ValidationMessage` in `SearchFormFields`.
+- **Options considered:** Keep logic and markup in the components, extract only request functions, or move orchestration into a custom hook; for the form, keep one markup block or extract fields. Criteria: component size, single responsibility, preserved public props, and unchanged behavior.
+- **Decision & justification:** The student asked to refactor and decompose `App.tsx` and `SearchBar.tsx`; existing boundaries remain: `SearchBar` owns the draft, `App` composes the screen, and the hook owns the search lifecycle.
+- **Concepts explained:** A component handles rendering and user events; a custom hook handles reusable stateful logic and effects.
+- **Skills used:** frontend-development.
+- **TODO:** Move to saved-location functionality using the selected `useReducer`.
+
+## 2026-12-10 — Modular weather-search structure
+
+- **Did:** Moved the search workflow from the `src` root into `src/modules/weather-search`: UI, model, API, and tests are separated into directories. The application entry composition moved to `src/app`, global styles moved to `src/app/styles`, and the module's public parts are exported through `modules/weather-search/index.ts`.
+- **Options considered:** Keep files in the `src` root, split by FSD layers, or group by functional module. Criteria: proximity of related files, local imports, a clear module boundary, and preserved behavior.
+- **Decision & justification:** The student chose a modular architecture: “Let's distribute the files using modular architecture.”
+- **Concepts explained:** In a modular architecture, one feature owns its `ui`, `model`, `api`, and `tests`; `app` composes the application, while the module exposes a public API through `index.ts`.
+- **Skills used:** frontend-development.
+- **TODO:** Create a separate module for saved locations rather than mixing it into `weather-search`.
