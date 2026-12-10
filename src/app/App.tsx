@@ -5,7 +5,7 @@ import {
   fetchCurrentWeather,
 } from '../modules/weather-search';
 import { SavedLocations, useSavedLocations, type SavedLocation } from '../modules/saved-locations';
-import styles from '../modules/weather-search/ui/weather-search.module.css';
+import styles from './App.module.css';
 import { createSavedLocation } from './model/createSavedLocation';
 
 function DashboardHeader() {
