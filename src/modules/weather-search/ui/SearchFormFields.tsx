@@ -45,7 +45,11 @@ export function UnitsField({ value, onChange }: UnitsFieldProps) {
 
 export function ValidationMessage({ message }: { message: string }) {
   return (
-    <p className={styles['search-form__error']} id="city-error" role="alert">
+    <p
+      className={styles['search-form__error']}
+      id="city-error"
+      role={message ? 'alert' : undefined}
+    >
       {message}
     </p>
   );

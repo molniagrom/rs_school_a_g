@@ -33,7 +33,7 @@ export function SearchBar({ onSearch }: SearchBarProps) {
   }
 
   return (
-    <form className={styles['search-form']} onSubmit={handleSubmit}>
+    <form className={styles['search-form']} onSubmit={handleSubmit} noValidate>
       <CityField value={query} error={validationError} onChange={handleQueryChange} />
       <UnitsField value={units} onChange={handleUnitsChange} />
 
