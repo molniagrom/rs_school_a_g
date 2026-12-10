@@ -2,6 +2,31 @@ import { fetchCurrentWeather, searchLocations } from '../api/weatherApi';
 
 afterEach(() => vi.unstubAllGlobals());
 
+it.each([null, [], { results: 'invalid' }])(
+  'rejects malformed geocoding payload %j',
+  async (data) => {
+    vi.stubGlobal(
+      'fetch',
+      vi.fn().mockResolvedValue({ ok: true, json: () => Promise.resolve(data) }),
+    );
+    await expect(searchLocations('Paris', new AbortController().signal)).rejects.toThrow(
+      'invalid data',
+    );
+  },
+);
+
+it('rejects invalid JSON rather than treating it as an empty search', async () => {
+  vi.stubGlobal(
+    'fetch',
+    vi
+      .fn()
+      .mockResolvedValue({ ok: true, json: () => Promise.reject(new SyntaxError('Invalid JSON')) }),
+  );
+  await expect(searchLocations('Paris', new AbortController().signal)).rejects.toThrow(
+    'Invalid JSON',
+  );
+});
+
 it.each([
   [91, 0],
   [-91, 0],
