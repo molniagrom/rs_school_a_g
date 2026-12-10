@@ -4,6 +4,10 @@ function isRecord(value: unknown): value is Record<string, unknown> {
   return typeof value === 'object' && value !== null && !Array.isArray(value);
 }
 
+function isFiniteNumber(value: unknown): value is number {
+  return typeof value === 'number' && Number.isFinite(value);
+}
+
 async function getJson(url: URL, signal: AbortSignal): Promise<unknown> {
   const response = await fetch(url, { signal });
   if (!response.ok) {
@@ -36,8 +40,10 @@ export async function searchLocations(
       typeof item.id !== 'number' ||
       typeof item.name !== 'string' ||
       typeof item.country !== 'string' ||
-      typeof item.latitude !== 'number' ||
-      typeof item.longitude !== 'number'
+      !isFiniteNumber(item.latitude) ||
+      Math.abs(item.latitude) > 90 ||
+      !isFiniteNumber(item.longitude) ||
+      Math.abs(item.longitude) > 180
     ) {
       return [];
     }
@@ -76,8 +82,10 @@ export async function fetchCurrentWeather(
   if (
     !isRecord(data) ||
     !isRecord(data.current) ||
-    typeof data.current.temperature_2m !== 'number' ||
-    typeof data.current.weather_code !== 'number'
+    !isFiniteNumber(data.current.temperature_2m) ||
+    !isFiniteNumber(data.current.weather_code) ||
+    !Number.isInteger(data.current.weather_code) ||
+    data.current.weather_code < 0
   ) {
     throw new TypeError('The weather service returned invalid data. Please try again.');
   }

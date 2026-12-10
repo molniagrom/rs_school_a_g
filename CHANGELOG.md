@@ -112,3 +112,12 @@
 - **Concepts explained:** In a modular architecture, one feature owns its `ui`, `model`, `api`, and `tests`; `app` composes the application, while the module exposes a public API through `index.ts`.
 - **Skills used:** frontend-development.
 - **TODO:** Create a separate module for saved locations rather than mixing it into `weather-search`.
+
+## 2026-12-10 — Adversarial review after modular migration
+
+- **Did:** Reviewed module imports, request cancellation, retry behavior, and API validation. Reproduced invalid coordinate acceptance and an overflowing JSON temperature being treated as successful weather data. Added finite-number, coordinate-range, and weather-code validation, with regression tests and valid-boundary checks.
+- **Options considered:** Accept all JavaScript numbers or validate finite values and geographical bounds at the API boundary. Preserve usable location records while rejecting invalid forecast data.
+- **Decision & justification:** The student requested an adversarial review and fixes for confirmed issues. These changes strengthen the existing response-validation behavior.
+- **Concepts explained:** `typeof value === 'number'` also accepts `NaN` and infinity; even JSON numeric overflow can produce infinity during parsing.
+- **Skills used:** code-reviewer.
+- **TODO:** Consider moving page-level styles out of the module's internal UI stylesheet; browser verification against the live API remains outstanding.
