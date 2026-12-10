@@ -1,5 +1,16 @@
 # Decision log — Weather Dashboard (Task 1)
 
+## 2026-12-10 — Section error boundaries
+
+- **Did:** Implemented separate class error boundaries around search and saved locations, with readable fallbacks, diagnostics, local retry, and demonstration render-error buttons.
+- **Options considered:** One boundary for the dashboard or independent section boundaries; reload the page or remount the failed section.
+- **Decision & justification:** The student chose separate boundaries so a local error does not stop the whole application, and selected Try again for local recovery. The student authorized implementation followed by adversarial review.
+- **Concepts explained:** Boundaries catch errors from child rendering. The demonstration button changes state so the error occurs during rendering; retry remounts the child subtree. Saves made while the saved section is unavailable are queued at the app level.
+- **Skills used:** frontend-development, code-reviewer.
+- **Validation:** All 49 tests passed; statement coverage is 97.71%. Lint, formatting, production build, harness verification, and diff checks passed. Browser checks confirmed both demonstration errors, fallback isolation, and successful local retry.
+- **Adversarial review:** Verified independent recovery with both sections failed under StrictMode, persistent failures returning to fallback, multiple saves queued during a saved-section failure, cancellation of in-flight requests, and rejection of late weather results. No additional confirmed functional defects remained in these scenarios. Removed a test-scoping lint warning.
+- **TODO:** Full live-API verification and deployment remain outstanding. Error boundaries handle child rendering failures; asynchronous request errors keep their existing explicit handling.
+
 ## 2026-12-10 — Adversarial review after readability refactoring
 
 - **Did:** Reviewed the extracted mapping, temperature helpers, storage decoders, split tests, page styles, and request cleanup. No new functional regression was confirmed. Found and fixed a pre-existing validation gap: a finite timestamp outside the JavaScript Date range was accepted and rendered as Invalid Date.

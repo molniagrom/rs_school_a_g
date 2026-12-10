@@ -1,12 +1,9 @@
-import {
-  SearchPanel,
-  useWeatherSearch,
-  WeatherResult,
-  fetchCurrentWeather,
-} from '../modules/weather-search';
-import { SavedLocations, useSavedLocations, type SavedLocation } from '../modules/saved-locations';
+import { useCallback, useState } from 'react';
+import type { SavedLocation } from '../modules/saved-locations';
+import { ErrorBoundary } from '../shared/ui/error-boundary/ErrorBoundary';
+import { SearchSection } from './ui/SearchSection';
+import { SavedSection } from './ui/SavedSection';
 import styles from './App.module.css';
-import { createSavedLocation } from './model/createSavedLocation';
 
 function DashboardHeader() {
   return (
@@ -20,37 +17,22 @@ function DashboardHeader() {
   );
 }
 
-async function loadSavedWeather(location: SavedLocation, signal: AbortSignal) {
-  const weather = await fetchCurrentWeather(location, 'metric', signal);
-  return { tempC: weather.temperature, code: weather.code, fetchedAt: Date.now() };
-}
-
 export function App() {
-  const { view, handleSearch, handleSelect, handleRetry } = useWeatherSearch();
-  const saved = useSavedLocations();
-
-  function handleSave() {
-    if (view.status !== 'success') return;
-    saved.dispatch({
-      type: 'SAVE',
-      location: createSavedLocation(view),
-    });
-  }
+  const [pending, setPending] = useState<SavedLocation[]>([]);
+  const handleSave = (location: SavedLocation) => setPending((previous) => [...previous, location]);
+  const handleProcessed = useCallback((batch: SavedLocation[]) => {
+    setPending((previous) => previous.filter((item) => !batch.includes(item)));
+  }, []);
 
   return (
     <main className={styles.dashboard}>
       <DashboardHeader />
-
-      <div className={styles.dashboard__grid}>
-        <SearchPanel onSearch={handleSearch} />
-        <WeatherResult
-          view={view}
-          onSelect={handleSelect}
-          onRetry={handleRetry}
-          onSave={handleSave}
-        />
-      </div>
-      <SavedLocations {...saved} loadWeather={loadSavedWeather} />
+      <ErrorBoundary section="Search">
+        <SearchSection onSave={handleSave} />
+      </ErrorBoundary>
+      <ErrorBoundary section="Saved locations">
+        <SavedSection pending={pending} onProcessed={handleProcessed} />
+      </ErrorBoundary>
     </main>
   );
 }
