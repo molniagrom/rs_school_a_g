@@ -192,3 +192,12 @@
 - **Concepts explained:** `typeof value === 'number'` also accepts `NaN` and infinity; even JSON numeric overflow can produce infinity during parsing.
 - **Skills used:** code-reviewer.
 - **TODO:** Consider moving page-level styles out of the module's internal UI stylesheet; browser verification against the live API remains outstanding.
+
+## 2026-12-10 — Student rationale for custom hooks and testing
+
+- **Did:** Added the student's retrospective explanation of the existing custom-hook boundaries and testing strategy. Earlier entries are preserved; no application or test code changed.
+- **Options considered:** Keep storage and request logic inside UI components or extract it into hooks with separate responsibilities; test application behavior with mocked responses or depend on the live API during tests.
+- **Decision & justification — custom hooks:** The student explained: “We extracted hooks to separate storage and request handling from the UI, and to separate the UI, DAL, and API responsibilities so they can be used independently or one of them can be replaced.”
+- **Decision & justification — testing:** The student explained: “Tests should verify application behavior, and mocks make them independent of API availability.”
+- **Concepts explained:** Separation of responsibilities and independence of tests from external service availability, as articulated by the student.
+- **TODO:** Add the verified live demo URL after deployment and complete the pull request submission.
