@@ -1,5 +1,45 @@
 # Decision log — Weather Dashboard (Task 1)
 
+## 2026-12-10 — Adversarial review after readability refactoring
+
+- **Did:** Reviewed the extracted mapping, temperature helpers, storage decoders, split tests, page styles, and request cleanup. No new functional regression was confirmed. Found and fixed a pre-existing validation gap: a finite timestamp outside the JavaScript Date range was accepted and rendered as Invalid Date.
+- **Options considered:** Check timestamp numeric finiteness alone or also validate that it can represent a date. Keep existing rejection behavior for malformed stored weather.
+- **Decision & justification:** The student requested adversarial review and fixes for confirmed issues.
+- **Concepts explained:** A finite number is not necessarily a valid JavaScript timestamp; stored dates need a representable date range.
+- **Validation:** A failing regression test reproduced the timestamp issue; added valid epoch and no-cache restoration checks.
+- **Skills used:** code-reviewer.
+- **Validation result:** All 42 tests passed; statement coverage is 96.87%. Lint, formatting, production build, harness verification, and diff checks passed.
+- **TODO:** Live-browser verification remains outstanding.
+
+## 2026-12-10 — Readability refactoring of saved locations
+
+- **Did:** Extracted `createSavedLocation` at the app composition boundary and shared temperature helpers. Split stored-data decoding into weather, location, and list functions. Moved page styles into `app/App.module.css`. Split tests by reducer, decoding, refetch hook, and integration behavior; shared fixtures now live in one file. Named read/write storage errors explicitly and documented the stale-refetch guard.
+- **Options considered:** Extract only responsibilities that obscure reading; keep small components and the reducer intact. Avoid introducing extra abstractions for individual UI lines.
+- **Decision & justification:** The student approved the proposed readability-refactoring plan.
+- **Concepts explained:** Cross-module mapping belongs at the composition boundary; separate test scenarios make failures easier to locate.
+- **Skills used:** frontend-development.
+- **Validation:** All 40 tests passed; statement coverage is 96.35%. Lint, formatting, production build, harness verification, and diff checks passed.
+- **TODO:** Live-browser verification remains outstanding.
+
+## 2026-12-10 — Adversarial review of persistence
+
+- **Did:** Reproduced a destructive startup write: a failed storage read was followed by an automatic write of an empty list. Persistence now writes only after reducer state changes. Corrected cached timestamps so saving an old search result retains the actual fetch time instead of the save time.
+- **Options considered:** Persist immediately on mount or wait for a list change; timestamp a result at retrieval or at saving. Criteria: preserve existing storage after read failures and accurately represent cached weather freshness.
+- **Decision & justification:** The student requested adversarial review and fixes. Existing duplicate handling, reducer ownership, and modular boundaries are preserved.
+- **Concepts explained:** A fallback after a failed read must not automatically overwrite stored data; fetch time and save time represent different events.
+- **Validation:** Added regression tests for failed-read preservation and delayed saving. All 35 tests passed; lint and build passed.
+- **Skills used:** code-reviewer.
+- **TODO:** Live-browser verification remains outstanding.
+
+## 2026-12-10 — Saved locations and browser persistence
+
+- **Did:** Added the saved-locations module with a pure reducer, Save/Remove/Refresh controls, per-card request effects and cancellation, and persistence through a reusable `useLocalStorage` hook. Restored data is validated and transient loading/error states are normalized. Storage failures are surfaced without disabling the in-memory list.
+- **Options considered:** One entry per city or one entry per city and units; reducer state with browser persistence.
+- **Decision & justification:** The student chose one entry per city: saving the same city updates its existing card to prevent duplicates. The student authorized the third-stage plan, including `useReducer`, per-item refetch, and `useLocalStorage`.
+- **Concepts explained:** The reducer owns the live list; storage supplies its initial value and persists later changes. Cached temperatures use Celsius regardless of display units.
+- **Validation:** 33 tests passed, including save/restore, duplicate replacement, Fahrenheit-to-Celsius conversion, independent refetch, stale-response cancellation, malformed storage, and blocked storage access. Statement coverage: 97.2%; lint, formatting, build, and harness checks passed.
+- **TODO:** Verify the live browser flow, then continue with the Error Boundary stage.
+
 ## 2026-12-09 — Weather data source
 
 - **Did:** Selected a data source for city search and current weather; implementation had not started yet.
