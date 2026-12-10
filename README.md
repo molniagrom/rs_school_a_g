@@ -4,7 +4,7 @@ A weather dashboard built for RS School React Task 1 — Functional Components, 
 Search for a city, choose a matching location, check its current weather, and keep saved cities
 available across page reloads.
 
-**Live demo:** Pending deployment. Add the verified URL here and to the pull request description before submission.
+**Live demo:** [Weather Dashboard](https://molniagrom.github.io/rs_school_a_g/functional-components/)
 
 ## Features
 
@@ -94,7 +94,9 @@ Configured coverage minimums are 80% for statements and lines, and 50% for branc
 See [the verification report](./docs/VERIFICATION.md) for scope, live-browser checks, and limitations.
 
 Husky runs harness, lint, and formatting checks before commits, and harness checks and tests before
-pushes. GitHub Actions runs harness, lint, formatting, coverage, and build checks on pushes.
+pushes. GitHub Actions runs harness, lint, formatting, coverage, and build checks on pushes and pull
+requests targeting `functional-components`. After successful push CI, the course Pages workflow
+publishes this module under `/rs_school_a_g/functional-components/`.
 
 ## Course documentation and submission
 

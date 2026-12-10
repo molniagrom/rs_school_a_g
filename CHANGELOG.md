@@ -261,3 +261,13 @@
 - **Decision & justification:** The student reported a deployment failure and requested help diagnosing it. The dashboard publisher was rejected by environment branch rules; the existing course publisher successfully deployed the same revision. Removing the redundant workflow resolves the conflicting publication paths without changing environment protection.
 - **Concepts explained:** Successful CI triggers the course publisher from `main`; it checks out the working-branch revision and publishes this task under `/rs_school_a_g/functional-components/`. This does not merge task code into `main`. The build command overrides the Vite base path for the module URL.
 - **TODO:** Commit and push the redundant-workflow removal, verify application behavior at the module URL, and use that URL in the README and PR.
+
+## 2026-12-10 — Deployment link and pull request preparation
+
+- **Did:** Added the confirmed module deployment URL to the README and enabled CI for pull requests targeting `functional-components`. Prepared a draft PR description with the deployment link, feature-by-feature self-assessment, validation results, and remaining submission details.
+- **Options considered:** Keep checks limited to pushes or also run them against the PR merge revision; create a ready PR immediately or retain draft status until the screenshot and deadline are supplied.
+- **Decision & justification:** The student confirmed both publication workflows were green and the deployed application worked, then requested the README deployment link and preparation of a PR with self-assessment and check results.
+- **Concepts explained:** PR CI checks the proposed merge revision. The course Pages publisher accepts successful push CI only, so PR checks do not publish the merge revision. A self-assessment is provisional until reviewed.
+- **Browser check:** Confirmed the published application loads at `https://molniagrom.github.io/rs_school_a_g/functional-components/` with the current interface. The student's full functional deployment check is recorded above as their confirmation.
+- **Validation:** All 57 tests in 11 files passed; statements 99.06%, branches 95.55%, functions 100%, lines 99.47%. Lint, formatting, harness verification, production build, and diff checks passed before PR preparation.
+- **TODO:** Attach the final application screenshot, supply the course deadline, confirm PR checks, mark the PR ready, and submit its URL in RS App without merging it.
