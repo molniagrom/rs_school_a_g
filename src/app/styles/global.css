@@ -1,10 +1,22 @@
 :root {
   font-family: 'Segoe UI Variable', 'Segoe UI', Arial, sans-serif;
-  color: #173149;
-  background: #e9f2f5;
+  color: #f2f4f8;
+  background: #14161a;
   font-synthesis: none;
   text-rendering: optimizeLegibility;
   -webkit-font-smoothing: antialiased;
+
+  --bg-primary: #14161a;
+  --bg-surface: #21252c;
+  --bg-elevated: #2d323b;
+  --text-primary: #f2f4f8;
+  --text-secondary: #b4bdca;
+  --border-metal: #434a57;
+  --metal-highlight: #d8dce3;
+  --accent-red: #e61938;
+  --accent-red-hover: #d90429;
+  --accent-purple: #b879f5;
+  --energon-glow: rgb(138 43 226 / 35%);
 }
 
 * {
@@ -15,12 +27,31 @@ body {
   min-height: 100vh;
   margin: 0;
   background:
-    radial-gradient(circle at 9% 10%, #d4eced 0, transparent 38%),
-    radial-gradient(circle at 93% 87%, #d3e5ef 0, transparent 35%), #e9f2f5;
+    radial-gradient(ellipse at 80% 5%, rgb(138 43 226 / 12%), transparent 36%),
+    linear-gradient(rgb(216 220 227 / 3%) 1px, transparent 1px),
+    linear-gradient(90deg, rgb(216 220 227 / 3%) 1px, transparent 1px), var(--bg-primary);
+  background-size:
+    auto,
+    44px 44px,
+    44px 44px,
+    auto;
 }
 
 button,
 input,
 select {
   font: inherit;
+}
+
+button {
+  transition:
+    background-color 160ms ease,
+    border-color 160ms ease,
+    box-shadow 160ms ease;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  button {
+    transition: none;
+  }
 }

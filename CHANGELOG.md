@@ -1,5 +1,23 @@
 # Decision log — Weather Dashboard (Task 1)
 
+## 2026-12-10 — Armored dark interface
+
+- **Did:** Restyled the dashboard, weather panels, forms, saved cards, demonstration controls, and error fallback with a dark steel palette, angular edges, technical lines, and restrained accent glow.
+- **Options considered:** Keep the light dashboard or use a dark G1-inspired palette; the student supplied the colors, geometry, and roles for red and purple.
+- **Decision & justification:** The student chose graphite surfaces, metallic text, red action buttons, and purple status accents to express the Megatron-inspired direction while keeping the interface readable.
+- **Concepts explained:** Shared CSS tokens keep the palette consistent; visible focus and reduced motion preserve usability in a decorative theme.
+- **Skills used:** frontend-design.
+- **Validation:** All 57 tests passed; lint, formatting, build, and harness checks passed. Browser review at 1280 px and 320 px confirmed the search, results, and saved-card layouts. A 320 px horizontal-overflow issue was found and fixed; live search and saving a city still worked.
+- **TODO:** Deployment remains separate from this visual change.
+
+## 2026-12-10 — GitHub Pages asset path
+
+- **Did:** Configured Vite to build assets for the repository subpath `/rs_school_a_g/`.
+- **Options considered:** The default root path `/` or the repository path `/rs_school_a_g/`; Vite's GitHub Pages guide distinguishes root sites from project sites.
+- **Decision & justification:** The student chose `/rs_school_a_g/` because the app will be published inside that repository subpath and the browser must load JavaScript and CSS from the correct URLs.
+- **Concepts explained:** Vite's `base` prefixes generated asset URLs for deployment under a subpath.
+- **TODO:** Deploy and verify the live GitHub Pages URL.
+
 ## 2026-12-10 — Application README
 
 - **Did:** Replaced starter-focused README content with the implemented dashboard features, setup commands, modular structure, state and persistence overview, test commands, verified coverage, and submission instructions.
@@ -226,3 +244,12 @@
 - **Decision & justification:** The student reported diagram parse errors in WebStorm. Mermaid treats bare semicolons as instruction separators, so these labels required correction.
 - **Validation:** Mermaid 10.9.3 parsed all 20 standalone sources and all 20 embedded diagrams. Restoring an original semicolon reproduced the parse failure. The parser ran in memory with existing jsdom; project dependencies were unchanged.
 - **TODO:** Keep standalone sources and embedded diagrams synchronized and validate syntax when changing them.
+
+## 2026-12-10 — GitHub Pages deployment workflow
+
+- **Did:** Added `.github/workflows/deploy.yml` for pushes to `functional-components_molniagrom`. The build job uses the project's pnpm version and Node.js configuration, runs harness, lint, formatting, coverage, and production-build checks, and uploads `dist`. A dependent deployment job publishes the artifact to GitHub Pages.
+- **Options considered:** Publish from a branch or use GitHub Actions to build and publish Vite output. The deployment job receives Pages and OIDC write permissions; build steps retain read-only repository access.
+- **Decision & justification:** The student selected GitHub Actions in Pages settings, confirmed the local preview works with the configured base path, and requested the publication workflow.
+- **Concepts explained:** The deployment waits for the build and checks to pass. Publishing runs after a push to the working branch; it does not require merging the course PR.
+- **Validation:** All 57 tests passed with 99.06% statement coverage; lint, formatting, harness verification, production build, and diff checks passed. Applied formatting only to the concurrently edited global stylesheet after Oxfmt flagged it. Workflow execution and environment permissions still need confirmation on GitHub.
+- **TODO:** Commit and push the workflow, confirm the GitHub Actions deployment, verify the published site, and add its confirmed URL to the README and PR.
