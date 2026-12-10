@@ -1,0 +1,30 @@
+flowchart TB
+    section["SearchSection — app"]
+    subgraph module["modules/weather-search"]
+        panel["SearchPanel<br/>Form section"]
+        bar["SearchBar<br/>useState: query, units, validationError<br/>trim and empty-input validation"]
+        fields["SearchFormFields<br/>CityField, UnitsField, ValidationMessage"]
+        hook["useWeatherSearch<br/>activeRequest, selectedLocation, view<br/>Two useEffect hooks and AbortController"]
+        result["WeatherResult<br/>idle / searching / matches / loading / success / error<br/>Retry and Save"]
+        matches["LocationMatches<br/>Cities with region and country"]
+        details["WeatherDetails<br/>Temperature, units, weather-code description"]
+        api["weatherApi.ts<br/>searchLocations + fetchCurrentWeather<br/>getJson: fetch, HTTP and data validation"]
+        types["model/types.ts<br/>SearchRequest, LocationMatch,<br/>CurrentWeather, WeatherView, Units"]
+    end
+    geo["Geocoding API"]
+    forecast["Forecast API"]
+    section -->|"onSearch"| panel
+    panel -->|"Passes callback"| bar
+    bar -->|"value, onChange, error"| fields
+    bar -.->|"submit: SearchRequest via SearchPanel and SearchSection"| hook
+    section -->|"Uses hook and receives handlers"| hook
+    section -->|"view, onSelect, onRetry, onSave"| result
+    hook -.->|"Returns view to SearchSection"| section
+    result -->|"locations + onSelect"| matches
+    result -->|"location + weather + units"| details
+    result -.->|"Selection / Retry via SearchSection callback"| hook
+    hook -->|"Request inside effect + AbortSignal"| api
+    api -->|"Search by name"| geo
+    api -->|"Weather by coordinates"| forecast
+    hook -->|"State contracts"| types
+    api -->|"Input and result contracts"| types

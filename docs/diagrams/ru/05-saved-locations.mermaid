@@ -1,0 +1,27 @@
+flowchart TB
+    section["SavedSection — app<br/>pending → dispatch SAVE<br/>loadSavedWeather: fetch в metric"]
+    subgraph module["modules/saved-locations"]
+        model["useSavedLocations<br/>Владелец locations через useReducer<br/>useEffect сохраняет изменения"]
+        reducer["savedLocationsReducer — чистая функция<br/>SAVE, REMOVE, FETCH_START,<br/>FETCH_SUCCESS, FETCH_ERROR"]
+        decode["storage.ts<br/>decodeLocations → decodeLocation → decodeWeather<br/>Валидация, дедупликация, нормализация"]
+        list["SavedLocations<br/>Список, пустое состояние, storageError"]
+        card["SavedLocationCard — экземпляр на город<br/>Температура, fetchedAt, статус<br/>Refresh и Remove"]
+        refresh["useSavedLocationRefresh — экземпляр на карточку<br/>request + useEffect + AbortController<br/>Проверка актуальности weather и units"]
+    end
+    storageHook["shared/useLocalStorage<br/>Ленивое чтение и decode<br/>save и ошибки read/write"]
+    temp["shared/temperature<br/>formatTemperature: tempC → °C или °F"]
+    db[("localStorage<br/>JSON")]
+    api["weather-search / fetchCurrentWeather<br/>Вызов только через адаптер app"]
+    section -->|"Использует состояние и dispatch"| model
+    model -->|"useReducer"| reducer
+    model -->|"key, fallback, decodeLocations"| storageHook
+    storageHook -->|"Переданный decoder"| decode
+    storageHook -->|"getItem / setItem"| db
+    section -->|"locations, dispatch, storageError, loadWeather"| list
+    list -->|"Одна запись и общие зависимости"| card
+    card -->|"location, dispatch, loadWeather"| refresh
+    card -->|"tempC и units"| temp
+    card -.->|"Remove: dispatch REMOVE"| reducer
+    refresh -.->|"dispatch FETCH_START / SUCCESS / ERROR"| reducer
+    section -->|"Реализует WeatherLoader"| api
+    refresh -.->|"Вызывает внедрённый loadWeather"| section

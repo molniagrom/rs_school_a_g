@@ -1,0 +1,32 @@
+sequenceDiagram
+    actor U as Пользователь
+    participant F as SearchBar
+    participant S as SearchSection
+    participant H as useWeatherSearch
+    participant A as weatherApi
+    participant G as Geocoding API
+    participant W as Forecast API
+    participant R as WeatherResult
+    U->>F: Ввести query и выбрать units
+    Note over F: Пока меняется черновик, запросов нет
+    U->>F: Submit
+    F->>F: trim и проверка непустого города
+    F->>S: onSearch({query, units})
+    S->>H: handleSearch
+    H->>H: selectedLocation=null, view=searching, activeRequest=request
+    H->>A: useEffect → searchLocations(query, signal)
+    A->>G: GET /v1/search
+    G-->>A: JSON совпадений
+    A-->>H: Проверенные LocationMatch[]
+    H-->>S: view=matches
+    S->>R: Показать список совпадений или пустой результат
+    U->>R: Выбрать город
+    R->>H: onSelect через SearchSection
+    H->>H: view=loading, selectedLocation с units активного запроса
+    H->>A: useEffect → fetchCurrentWeather(location, units, signal)
+    A->>W: GET /v1/forecast
+    W-->>A: JSON текущей погоды
+    A-->>H: Проверенный CurrentWeather
+    H-->>S: view=success, weather, units, fetchedAt
+    S->>R: WeatherDetails + Save location
+    Note over H,R: Ошибка запроса → view=error + Retry, отменённый ответ игнорируется

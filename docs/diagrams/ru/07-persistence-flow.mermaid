@@ -1,0 +1,31 @@
+sequenceDiagram
+    actor U as Пользователь
+    participant S as SearchSection
+    participant M as createSavedLocation
+    participant A as App
+    participant SS as SavedSection
+    participant H as useSavedLocations
+    participant R as savedLocationsReducer
+    participant L as useLocalStorage
+    participant B as localStorage
+    U->>S: Save location для успешного результата
+    S->>M: WeatherView со status=success
+    M-->>S: SavedLocation: String(id), tempC, units, fetchedAt
+    S->>A: onSave(location)
+    A->>A: Добавить в pending
+    A->>SS: Передать pending при рендере
+    SS->>H: Эффект: dispatch SAVE для каждой записи
+    H->>R: state + SAVE
+    R-->>H: Добавить новый ID или заменить существующий
+    SS->>A: onProcessed(пакет)
+    A->>A: Удалить обработанные объекты из pending
+    H->>L: Эффект после изменения locations: save(locations)
+    L->>B: JSON.stringify + setItem
+    Note over A,SS: Пока секция списка в fallback, pending остаётся в App
+    Note over H,B: После перезагрузки / повторного монтирования
+    H->>L: Инициализация хука
+    L->>B: getItem
+    B-->>L: JSON или отсутствие значения
+    L->>L: JSON.parse + decodeLocations либо fallback при ошибке
+    L-->>H: initialValue и readError
+    H->>H: Инициализировать useReducer

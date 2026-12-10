@@ -1,0 +1,28 @@
+sequenceDiagram
+    actor U as User
+    participant C as SavedLocationCard
+    participant H as useSavedLocationRefresh
+    participant R as useReducer in useSavedLocations
+    participant L as loadSavedWeather in SavedSection
+    participant A as fetchCurrentWeather
+    participant W as Forecast API
+    U->>C: Refresh
+    C->>H: refresh()
+    H->>R: FETCH_START(id)
+    H->>H: setRequest: record snapshot
+    H->>L: useEffect → loadWeather(request, signal)
+    L->>A: fetchCurrentWeather(location, metric, signal)
+    A->>W: GET: temperature_unit=celsius
+    alt Successful current response
+        W-->>A: Weather JSON
+        A-->>L: temperature, code
+        L-->>H: tempC, code, fetchedAt
+        H->>R: FETCH_SUCCESS(id, weather)
+        R-->>C: Updated card, display in its units
+    else Current request fails
+        A-->>H: Rejected Promise through loadSavedWeather
+        H->>R: FETCH_ERROR(id, message)
+        R-->>C: Error with previous cache preserved
+    end
+    Note over H,W: Removal, cache/units replacement, or unmount → cleanup abort
+    Note over H,R: Aborted responses do not dispatch, useSavedLocations persists list changes

@@ -1,0 +1,17 @@
+sequenceDiagram
+    actor U as User
+    participant D as ErrorDemo
+    participant E as ErrorBoundary for this section
+    participant S as Child section and its hooks
+    participant A as App
+    U->>D: Test error
+    D->>D: setShouldThrow(true)
+    D-->>E: throw during the next render
+    E->>E: hasError=true, componentDidCatch → console.error
+    E->>S: Replace subtree with fallback: unmount and effect cleanup
+    Note over A,E: App and the neighboring section remain mounted
+    U->>E: Try again
+    E->>E: hasError=false
+    E->>S: Create child subtree again
+    Note over S: Search: empty draft and idle, Saved: restore localStorage
+    A->>S: Pass remaining pending when SavedSection recovers

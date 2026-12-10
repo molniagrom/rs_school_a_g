@@ -1,0 +1,28 @@
+sequenceDiagram
+    actor U as Пользователь
+    participant C as SavedLocationCard
+    participant H as useSavedLocationRefresh
+    participant R as useReducer в useSavedLocations
+    participant L as loadSavedWeather в SavedSection
+    participant A as fetchCurrentWeather
+    participant W as Forecast API
+    U->>C: Refresh
+    C->>H: refresh()
+    H->>R: FETCH_START(id)
+    H->>H: setRequest: снимок записи
+    H->>L: useEffect → loadWeather(request, signal)
+    L->>A: fetchCurrentWeather(location, metric, signal)
+    A->>W: GET: temperature_unit=celsius
+    alt Успешный актуальный ответ
+        W-->>A: JSON погоды
+        A-->>L: temperature, code
+        L-->>H: tempC, code, fetchedAt
+        H->>R: FETCH_SUCCESS(id, weather)
+        R-->>C: Обновлённая карточка, показ в её units
+    else Ошибка актуального запроса
+        A-->>H: Отклонённый Promise через loadSavedWeather
+        H->>R: FETCH_ERROR(id, message)
+        R-->>C: Ошибка с сохранением предыдущего кэша
+    end
+    Note over H,W: Удаление, замена кэша/units или unmount → cleanup abort
+    Note over H,R: Отменённый ответ не dispatch-ится, изменения списка сохраняет useSavedLocations

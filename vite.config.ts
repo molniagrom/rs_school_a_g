@@ -18,6 +18,7 @@ import react from '@vitejs/plugin-react';
 
 // https://vite.dev/config/
 export default defineConfig({
+  base: '/rs_school_a_g/',
   plugins: [react()],
   test: {
     globals: true,
@@ -26,6 +27,7 @@ export default defineConfig({
     css: true,
     coverage: {
       provider: 'v8',
+      include: ['src/**/*.{ts,tsx}'],
       reporter: ['text', 'html'],
       // Enforce the task's coverage bar (see TASK.md — statements >= 80%).
       thresholds: {
@@ -34,7 +36,13 @@ export default defineConfig({
         functions: 50,
         lines: 80,
       },
-      exclude: ['src/main.tsx', 'src/vite-env.d.ts', '**/*.config.*', '**/*.test.{ts,tsx}'],
+      exclude: [
+        'src/main.tsx',
+        'src/vite-env.d.ts',
+        '**/*.config.*',
+        '**/*.test.{ts,tsx}',
+        '**/tests/**',
+      ],
     },
   },
 });

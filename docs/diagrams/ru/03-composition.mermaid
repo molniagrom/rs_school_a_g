@@ -1,0 +1,30 @@
+flowchart TB
+    main["main.tsx<br/>createRoot + StrictMode + global.css"]
+    app["App<br/>Композиция экрана<br/>pending: очередь SavedLocation[]"]
+    header["DashboardHeader<br/>Заголовок и описание"]
+    subgraph searchBoundary["ErrorBoundary: Search — отдельный экземпляр"]
+        search["SearchSection<br/>Связывает UI поиска и useWeatherSearch"]
+        searchDemo["ErrorDemo: search<br/>Тестовая ошибка рендера"]
+    end
+    subgraph savedBoundary["ErrorBoundary: Saved locations — отдельный экземпляр"]
+        saved["SavedSection<br/>Применяет pending и внедряет loadSavedWeather"]
+        savedDemo["ErrorDemo: saved locations<br/>Тестовая ошибка рендера"]
+    end
+    weather["modules/weather-search<br/>Публичный index.ts<br/>Поиск, результат, хук, fetchCurrentWeather"]
+    locations["modules/saved-locations<br/>Публичный index.ts<br/>Список, хук состояния, SavedLocation"]
+    mapping["createSavedLocation<br/>WeatherView success → SavedLocation"]
+    shared["shared<br/>ErrorBoundary, useLocalStorage,<br/>toCelsius, formatTemperature"]
+    main -->|"Монтирует"| app
+    app -->|"Рендерит"| header
+    app -->|"onSave"| search
+    search -.->|"Готовая запись: добавить в pending"| app
+    app -->|"pending + onProcessed"| saved
+    saved -.->|"onProcessed: убрать применённый пакет"| app
+    search -->|"Публичные UI и useWeatherSearch"| weather
+    search -->|"Преобразовать результат при Save"| mapping
+    mapping -->|"toCelsius"| shared
+    saved -->|"useSavedLocations + SavedLocations"| locations
+    saved -->|"loadSavedWeather вызывает fetchCurrentWeather"| weather
+    saved -.->|"Внедряет WeatherLoader через props"| locations
+    locations -->|"Хранилище и форматирование температуры"| shared
+    app -->|"Два экземпляра ErrorBoundary"| shared
