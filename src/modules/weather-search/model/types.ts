@@ -24,5 +24,11 @@ export type WeatherView =
   | { status: 'searching'; query: string }
   | { status: 'matches'; query: string; locations: LocationMatch[] }
   | { status: 'loading'; location: LocationMatch }
-  | { status: 'success'; location: LocationMatch; weather: CurrentWeather; units: Units }
+  | {
+      status: 'success';
+      location: LocationMatch;
+      weather: CurrentWeather;
+      units: Units;
+      fetchedAt: number;
+    }
   | { status: 'error'; message: string };

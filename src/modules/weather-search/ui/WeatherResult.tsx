@@ -7,6 +7,7 @@ interface WeatherResultProps {
   view: WeatherView;
   onSelect: (location: LocationMatch) => void;
   onRetry: () => void;
+  onSave?: () => void;
 }
 
 function announcement(view: WeatherView): string {
@@ -24,7 +25,7 @@ function announcement(view: WeatherView): string {
   }
 }
 
-export function WeatherResult({ view, onSelect, onRetry }: WeatherResultProps) {
+export function WeatherResult({ view, onSelect, onRetry, onSave }: WeatherResultProps) {
   return (
     <section
       className={`${styles.panel} ${styles['panel--result']}`}
@@ -51,7 +52,14 @@ export function WeatherResult({ view, onSelect, onRetry }: WeatherResultProps) {
         <p className={styles['result-message']}>Loading weather for {view.location.name}…</p>
       )}
       {view.status === 'success' && (
-        <WeatherDetails location={view.location} weather={view.weather} units={view.units} />
+        <>
+          <WeatherDetails location={view.location} weather={view.weather} units={view.units} />
+          {onSave && (
+            <button className={styles['save-button']} type="button" onClick={onSave}>
+              Save location
+            </button>
+          )}
+        </>
       )}
       {view.status === 'error' && (
         <div className={styles['result-error']} role="alert">

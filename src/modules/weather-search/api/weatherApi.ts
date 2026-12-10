@@ -68,7 +68,7 @@ export async function searchLocations(
 }
 
 export async function fetchCurrentWeather(
-  location: LocationMatch,
+  location: Pick<LocationMatch, 'latitude' | 'longitude'>,
   units: Units,
   signal: AbortSignal,
 ): Promise<CurrentWeather> {

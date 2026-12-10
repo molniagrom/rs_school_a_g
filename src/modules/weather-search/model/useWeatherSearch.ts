@@ -31,6 +31,7 @@ function loadWeather(selection: SelectedLocation, show: (view: WeatherView) => v
       if (!controller.signal.aborted) {
         show({
           status: 'success',
+          fetchedAt: Date.now(),
           location: selection.location,
           units: selection.units,
           weather,
