@@ -101,6 +101,9 @@ pushes. GitHub Actions runs harness, lint, formatting, coverage, and build check
 - [Task requirements and scoring](./docs/TASK.md)
 - [Decision log](./CHANGELOG.md)
 - [Verification and review report](./docs/VERIFICATION.md)
+- [C4 architecture and runtime flows — English](./docs/diagrams/en/ARCHITECTURE.md)
+- [C4 architecture and runtime flows — Russian](./docs/diagrams/ru/ARCHITECTURE.md)
+- [All architecture diagrams](./docs/diagrams/README.md)
 - [Theory and reference index](./docs/README.md)
 - [Hooks reading](./docs/hooks.md)
 

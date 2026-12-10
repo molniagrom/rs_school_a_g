@@ -1,0 +1,30 @@
+flowchart TB
+    main["main.tsx<br/>createRoot + StrictMode + global.css"]
+    app["App<br/>Screen composition<br/>pending: SavedLocation[] queue"]
+    header["DashboardHeader<br/>Title and introduction"]
+    subgraph searchBoundary["ErrorBoundary: Search — separate instance"]
+        search["SearchSection<br/>Connects search UI and useWeatherSearch"]
+        searchDemo["ErrorDemo: search<br/>Demonstration render error"]
+    end
+    subgraph savedBoundary["ErrorBoundary: Saved locations — separate instance"]
+        saved["SavedSection<br/>Processes pending and injects loadSavedWeather"]
+        savedDemo["ErrorDemo: saved locations<br/>Demonstration render error"]
+    end
+    weather["modules/weather-search<br/>Public index.ts<br/>Search, result, hook, fetchCurrentWeather"]
+    locations["modules/saved-locations<br/>Public index.ts<br/>List, state hook, SavedLocation"]
+    mapping["createSavedLocation<br/>WeatherView success → SavedLocation"]
+    shared["shared<br/>ErrorBoundary, useLocalStorage,<br/>toCelsius, formatTemperature"]
+    main -->|"Mounts"| app
+    app -->|"Renders"| header
+    app -->|"onSave"| search
+    search -.->|"Ready record: append to pending"| app
+    app -->|"pending + onProcessed"| saved
+    saved -.->|"onProcessed: remove applied batch"| app
+    search -->|"Public UI and useWeatherSearch"| weather
+    search -->|"Map result on Save"| mapping
+    mapping -->|"toCelsius"| shared
+    saved -->|"useSavedLocations + SavedLocations"| locations
+    saved -->|"loadSavedWeather calls fetchCurrentWeather"| weather
+    saved -.->|"Injects WeatherLoader through props"| locations
+    locations -->|"Storage and temperature formatting"| shared
+    app -->|"Two ErrorBoundary instances"| shared

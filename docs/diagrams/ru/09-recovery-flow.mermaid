@@ -1,0 +1,17 @@
+sequenceDiagram
+    actor U as Пользователь
+    participant D as ErrorDemo
+    participant E as ErrorBoundary конкретной секции
+    participant S as Дочерняя секция и её хуки
+    participant A as App
+    U->>D: Test error
+    D->>D: setShouldThrow(true)
+    D-->>E: throw во время следующего render
+    E->>E: hasError=true, componentDidCatch → console.error
+    E->>S: Заменить поддерево на fallback: unmount и cleanup эффектов
+    Note over A,E: App и соседняя секция остаются смонтированными
+    U->>E: Try again
+    E->>E: hasError=false
+    E->>S: Создать поддерево заново
+    Note over S: Search: пустой черновик и idle, Saved: восстановление localStorage
+    A->>S: При восстановлении SavedSection передать оставшийся pending

@@ -1,0 +1,14 @@
+flowchart LR
+    user["User"]
+    subgraph system["Weather Dashboard — system boundary"]
+        spa["Browser SPA<br/>React + TypeScript + CSS Modules<br/>Single application container"]
+    end
+    subgraph platform["Browser environment"]
+        storage[("localStorage<br/>Saved cities as JSON<br/>weather-dashboard.locations.v1")]
+    end
+    geo["Open-Meteo Geocoding API<br/>geocoding-api.open-meteo.com/v1/search"]
+    forecast["Open-Meteo Forecast API<br/>api.open-meteo.com/v1/forecast"]
+    user -->|"Forms, city selection, Save / Refresh / Remove"| spa
+    spa -->|"Read at initialization; write after changes"| storage
+    spa -->|"HTTPS GET: name, count=100, language=en"| geo
+    spa -->|"HTTPS GET: coordinates, current, temperature_unit"| forecast

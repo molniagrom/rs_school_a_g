@@ -1,0 +1,27 @@
+flowchart TB
+    section["SavedSection — app<br/>pending → dispatch SAVE<br/>loadSavedWeather: fetch in metric"]
+    subgraph module["modules/saved-locations"]
+        model["useSavedLocations<br/>Owns locations via useReducer<br/>useEffect persists changes"]
+        reducer["savedLocationsReducer — pure function<br/>SAVE, REMOVE, FETCH_START,<br/>FETCH_SUCCESS, FETCH_ERROR"]
+        decode["storage.ts<br/>decodeLocations → decodeLocation → decodeWeather<br/>Validation, deduplication, normalization"]
+        list["SavedLocations<br/>List, empty state, storageError"]
+        card["SavedLocationCard — instance per city<br/>Temperature, fetchedAt, status<br/>Refresh and Remove"]
+        refresh["useSavedLocationRefresh — instance per card<br/>request + useEffect + AbortController<br/>Checks current weather and units"]
+    end
+    storageHook["shared/useLocalStorage<br/>Lazy read and decode<br/>save and read/write errors"]
+    temp["shared/temperature<br/>formatTemperature: tempC → °C or °F"]
+    db[("localStorage<br/>JSON")]
+    api["weather-search / fetchCurrentWeather<br/>Called through the app adapter only"]
+    section -->|"Uses state and dispatch"| model
+    model -->|"useReducer"| reducer
+    model -->|"key, fallback, decodeLocations"| storageHook
+    storageHook -->|"Injected decoder"| decode
+    storageHook -->|"getItem / setItem"| db
+    section -->|"locations, dispatch, storageError, loadWeather"| list
+    list -->|"One record and shared dependencies"| card
+    card -->|"location, dispatch, loadWeather"| refresh
+    card -->|"tempC and units"| temp
+    card -.->|"Remove: dispatch REMOVE"| reducer
+    refresh -.->|"dispatch FETCH_START / SUCCESS / ERROR"| reducer
+    section -->|"Implements WeatherLoader"| api
+    refresh -.->|"Calls injected loadWeather"| section

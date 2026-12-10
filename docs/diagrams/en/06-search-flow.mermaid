@@ -1,0 +1,32 @@
+sequenceDiagram
+    actor U as User
+    participant F as SearchBar
+    participant S as SearchSection
+    participant H as useWeatherSearch
+    participant A as weatherApi
+    participant G as Geocoding API
+    participant W as Forecast API
+    participant R as WeatherResult
+    U->>F: Enter query and select units
+    Note over F: Draft edits do not trigger requests
+    U->>F: Submit
+    F->>F: trim and validate non-empty city
+    F->>S: onSearch({query, units})
+    S->>H: handleSearch
+    H->>H: selectedLocation=null, view=searching, activeRequest=request
+    H->>A: useEffect → searchLocations(query, signal)
+    A->>G: GET /v1/search
+    G-->>A: Matches as JSON
+    A-->>H: Validated LocationMatch[]
+    H-->>S: view=matches
+    S->>R: Show matches or empty result
+    U->>R: Select a city
+    R->>H: onSelect via SearchSection
+    H->>H: view=loading, selectedLocation with active request units
+    H->>A: useEffect → fetchCurrentWeather(location, units, signal)
+    A->>W: GET /v1/forecast
+    W-->>A: Current weather as JSON
+    A-->>H: Validated CurrentWeather
+    H-->>S: view=success, weather, units, fetchedAt
+    S->>R: WeatherDetails + Save location
+    Note over H,R: Request failure → view=error + Retry, aborted responses are ignored

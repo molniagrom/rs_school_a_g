@@ -1,0 +1,31 @@
+sequenceDiagram
+    actor U as User
+    participant S as SearchSection
+    participant M as createSavedLocation
+    participant A as App
+    participant SS as SavedSection
+    participant H as useSavedLocations
+    participant R as savedLocationsReducer
+    participant L as useLocalStorage
+    participant B as localStorage
+    U->>S: Save location for a successful result
+    S->>M: WeatherView with status=success
+    M-->>S: SavedLocation: String(id), tempC, units, fetchedAt
+    S->>A: onSave(location)
+    A->>A: Append to pending
+    A->>SS: Pass pending on render
+    SS->>H: Effect: dispatch SAVE for each record
+    H->>R: state + SAVE
+    R-->>H: Add new ID or replace existing record
+    SS->>A: onProcessed(batch)
+    A->>A: Remove processed objects from pending
+    H->>L: Effect after locations change: save(locations)
+    L->>B: JSON.stringify + setItem
+    Note over A,SS: While the list section shows fallback, pending stays in App
+    Note over H,B: After reload / remount
+    H->>L: Initialize hook
+    L->>B: getItem
+    B-->>L: JSON or absent value
+    L->>L: JSON.parse + decodeLocations or fallback on failure
+    L-->>H: initialValue and readError
+    H->>H: Initialize useReducer

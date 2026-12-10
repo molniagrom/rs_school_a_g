@@ -1,0 +1,7 @@
+flowchart LR
+    user["User<br/>Searches cities, saves and refreshes weather"]
+    app["Weather Dashboard<br/>Software system<br/>Search, current weather, saved cities"]
+    meteo["Open-Meteo<br/>External system<br/>Geocoding and current weather"]
+    user -->|"Browser interactions"| app
+    app -->|"HTTPS GET: city name or coordinates"| meteo
+    meteo -.->|"JSON: matches or weather"| app

@@ -201,3 +201,28 @@
 - **Decision & justification — testing:** The student explained: “Tests should verify application behavior, and mocks make them independent of API availability.”
 - **Concepts explained:** Separation of responsibilities and independence of tests from external service availability, as articulated by the student.
 - **TODO:** Add the verified live demo URL after deployment and complete the pull request submission.
+
+## 2026-12-10 — C4 architecture documentation
+
+- **Did:** Documented the current system context, single SPA container, module and component dependencies, state ownership, contracts, and runtime flows for search, persistence, refresh, and section recovery in `docs/ARCHITECTURE.md`. Linked it from the README.
+- **Options considered:** A single overview or separate C4 views supplemented by runtime sequence diagrams. The documentation follows the existing implementation without changing its architecture.
+- **Decision & justification:** The student requested detailed C4 diagrams covering the application's main components, modules, relationships, behavior, and dependencies.
+- **Concepts explained:** C4 containers versus source modules; composition and injected loaders; UI, model, API, and persistence responsibilities; in-memory pending saves versus persisted locations.
+- **Skills used:** software-architect.
+- **TODO:** Keep the diagrams aligned with future code changes; add the verified deployment URL when available.
+
+## 2026-12-10 — Bilingual architecture diagrams
+
+- **Did:** Organized Russian and English architecture documentation under `docs/diagrams/ru` and `docs/diagrams/en`, with matching Mermaid sources, language navigation, and an index. Preserved the original documentation entry paths as language selectors and updated README links.
+- **Options considered:** Mixed-language diagrams in one directory or matching language-specific directories with shared filenames.
+- **Decision & justification:** The student requested separate English and Russian folders and two language versions of the diagrams.
+- **Concepts explained:** Markdown previews render fenced Mermaid blocks; standalone `.mermaid` files contain diagram source. Both language versions retain the same relationships and technical identifiers.
+- **TODO:** Update both language versions when the architecture changes.
+
+## 2026-12-10 — Mermaid sequence syntax fix
+
+- **Did:** Replaced bare semicolons in sequence message and note text with commas in both languages, updating standalone sources and matching Markdown blocks together.
+- **Options considered:** Escape semicolons using Mermaid entities or use plain comma punctuation; chose commas to preserve meaning without special escaping.
+- **Decision & justification:** The student reported diagram parse errors in WebStorm. Mermaid treats bare semicolons as instruction separators, so these labels required correction.
+- **Validation:** Mermaid 10.9.3 parsed all 20 standalone sources and all 20 embedded diagrams. Restoring an original semicolon reproduced the parse failure. The parser ran in memory with existing jsdom; project dependencies were unchanged.
+- **TODO:** Keep standalone sources and embedded diagrams synchronized and validate syntax when changing them.
