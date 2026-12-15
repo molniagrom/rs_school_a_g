@@ -75,3 +75,27 @@
 - **Skills used:** code-reviewer, frontend-design, frontend-development.
 - **Validation:** 19 tests, coverage thresholds, lint, production build, formatting, harness, and diff checks passed. Browser checks at 320, 768, and 1280px confirmed the fixes. The E2E smoke test passed, but the command exited 1 on a 30-second infrastructure teardown timeout.
 - **TODO:** Investigate Playwright teardown separately; full accessibility certification and the remaining catalog features were not part of this styling review.
+
+## 2026-12-15 — Add URL-driven search and pagination
+
+- **Decision & justification:** The student requested stage 7: submit search and change pages through the URL, reset page to 1 on new search, and verify Back/Forward. Four baseline commits were pushed to `routing_molniagrom` before implementation.
+- **Did:** Added submitted search with a local input draft and URL-backed applied search, plus pagination after successful loading. User navigation pushes history entries; invalid URL correction replaces entries. Existing selected ID and unrelated query parameters are preserved. Empty submitted search removes the search filter.
+- **Concepts explained:** URL changes trigger the data hook; history navigation restores the applied search and page. The form draft is keyed by URL search parameters so Back/Forward updates the input.
+- **Validation:** All 22 component/hook tests passed with mocked network. MemoryRouter history checks cover pagination, search reset, input/results restoration on Back/Forward, preserved parameters/selected ID, empty results and disabled boundary buttons. Coverage: statements 97.67%, branches 94.2%, functions/lines 100%. Build, lint, formatting, harness, diff checks and the existing production Chromium smoke test passed. Full browser history E2E coverage remains for the E2E stage.
+- **TODO:** Full E2E scope and fetched details remain future steps. Stage 7 edits are local; the four baseline commits were published before these edits.
+
+## 2026-12-15 — Replace detail placeholder with the selected character
+
+- **Decision & justification:** The student pointed out the missing photo in the selected character panel. Connecting the previously agreed nested detail route to its API endpoint provides the selected character's image and information.
+- **Did:** Replaced the placeholder with detail loading by route ID, photo, name, status and species; loading, missing-character and request-error states; cancellation and stale-response protection. Closing details continues to preserve list parameters.
+- **Validation:** All 28 tests passed with mocked network, including direct detail photo rendering, close behavior, invalid IDs, 404/500, mismatched response ID, cancellation and late responses. Build, lint, formatting, harness and diff checks passed. Live browser check at `/characters/5?page=1` confirmed Jerry Smith and a successfully loaded 300px image from `/api/character/avatar/5.jpeg`.
+- **TODO:** Continue final task verification and full E2E coverage; changes remain local.
+
+## 2026-12-15 — Adversarial review of stages 7 and 8
+
+- **Decision & justification:** The student requested adversarial review and fixes for stages 7 and 8. Existing decisions on URL ownership, first-page correction and hook-driven data fetching remain in force.
+- **Did:** Reproduced and fixed five regression cases: focus loss on search submission, pagination and detail close, unavailable list-page recovery, and failed portrait loading. Added regression tests and documented evidence in `docs/STAGES-7-8-REVIEW.md`.
+- **Concepts explained:** Remounting a keyed form removes its focused input. Removing loading-time controls or closing a focused panel needs an explicit focus destination. A valid positive page can still be outside the API's result range.
+- **Skills used:** code-reviewer.
+- **Validation:** All 33 tests passed; coverage statements 97.77%, branches 94.59%, functions/lines 100%. Build, lint, formatting, harness and diff checks passed. Production Chromium smoke passed with exit 0. Live browser verified search focus, Next, Back/Forward, detail open/close focus, and correction of page 999 while preserving filters and selected ID.
+- **TODO:** Full E2E scenario coverage remains for stage 11. Review fixes are local, uncommitted.
