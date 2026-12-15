@@ -99,3 +99,11 @@
 - **Skills used:** code-reviewer.
 - **Validation:** All 33 tests passed; coverage statements 97.77%, branches 94.59%, functions/lines 100%. Build, lint, formatting, harness and diff checks passed. Production Chromium smoke passed with exit 0. Live browser verified search focus, Next, Back/Forward, detail open/close focus, and correction of page 999 while preserving filters and selected ID.
 - **TODO:** Full E2E scenario coverage remains for stage 11. Review fixes are local, uncommitted.
+
+## 2026-12-15 — Finish About and route/request error states
+
+- **Decision & justification:** The student requested stage 9 after committing and pushing prior work. Commits `a344d5f`, `5124907`, and `0c9dcb2` were pushed before this step. About author/course link and wildcard 404 already exist; verification now covers their user-visible behavior and request failures.
+- **Did:** Added retry actions for transient list/detail request failures without reloading the app or changing URL parameters, with focus transferred to the corresponding heading. Missing characters remain a distinct message with a close link; a missing route remains the application 404 page. Verified the existing author and course link on About.
+- **Concepts explained:** A missing route, missing API resource, empty search and temporary network/server failure have different meanings and recovery paths.
+- **Validation:** All 41 tests passed. Added checks for About, three unknown route shapes, invalid/missing character IDs, network failure/retry, and isolated detail server failure/retry. Coverage: statements 98.67%, branches 95.57%, functions/lines 100%. Build, lint, formatting, harness, diff and production Chromium smoke checks passed. Live localhost checks confirmed direct `/arbitrary/missing-page` shows 404, About contains author/course link, missing ID 999999 leaves the list intact, and closing its error preserves `page=1&search=rick`. Transient failure/retry cases were verified with mocked network.
+- **TODO:** Stage 9 edits remain local. Continue with the full test-strategy review and E2E scenarios in stages 10 and 11; publication is stage 12.
