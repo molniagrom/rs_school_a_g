@@ -30,8 +30,11 @@ describe('Catalog URL validation', () => {
       expect(screen.getByLabelText('Current URL')).toHaveTextContent(
         '/characters/42?page=1&search=rick',
       );
-      await waitFor(() => expect(fetchMock).toHaveBeenCalledTimes(1));
-      expect(new URL(String(fetchMock.mock.calls[0]?.[0])).searchParams.get('page')).toBe('1');
+      await waitFor(() => expect(fetchMock).toHaveBeenCalledTimes(2));
+      const listCall = fetchMock.mock.calls.find(([url]) =>
+        new URL(String(url)).pathname.endsWith('/character'),
+      );
+      expect(new URL(String(listCall?.[0])).searchParams.get('page')).toBe('1');
     },
   );
 });
@@ -68,6 +71,6 @@ describe('Loaded catalog', () => {
     expect(screen.getByText('Character ID: 42')).toBeInTheDocument();
     expect(screen.getByRole('heading', { name: 'Character details' })).toHaveFocus();
     expect(screen.getByRole('link', { name: /Rick Sanchez/u })).toBeInTheDocument();
-    expect(fetchMock).toHaveBeenCalledTimes(1);
+    expect(fetchMock).toHaveBeenCalledTimes(2);
   });
 });

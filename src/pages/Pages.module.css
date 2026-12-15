@@ -42,6 +42,16 @@
   border-top: 2px solid var(--accent-secondary);
 }
 
+.portrait {
+  display: block;
+  width: 100%;
+  max-width: 300px;
+  height: auto;
+  margin-top: 1.25rem;
+  border-radius: 4px;
+  filter: grayscale(85%) contrast(112%) brightness(95%);
+}
+
 .panel h2 {
   margin: 0 0 1.5rem;
   font-size: 1.25rem;

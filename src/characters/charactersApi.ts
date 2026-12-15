@@ -63,3 +63,17 @@ export async function getCharacters(
   const payload: unknown = await response.json();
   return parseCharactersPage(payload);
 }
+
+export async function getCharacter(id: string, signal: AbortSignal): Promise<Character> {
+  if (!/^[1-9]\d*$/u.test(id) || !Number.isSafeInteger(Number(id))) {
+    throw new Error('Character not found.');
+  }
+  const response = await fetch(`https://rickandmortyapi.com/api/character/${id}`, { signal });
+  if (response.status === 404) throw new Error('Character not found.');
+  if (!response.ok) throw new Error('Failed to load character. Please try again later.');
+  const payload: unknown = await response.json();
+  if (!isCharacter(payload) || payload.id !== Number(id)) {
+    throw new Error('The character service returned an invalid response.');
+  }
+  return payload;
+}
