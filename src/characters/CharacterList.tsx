@@ -3,14 +3,16 @@ import { useCharacters } from './useCharacters';
 import styles from './CharacterList.module.css';
 import { Pagination } from './Pagination';
 import type { Character } from './charactersApi';
+import { RequestError } from './RequestError';
 
 interface CharacterListProps {
   page: number;
   search: string;
+  onRetryFocus: () => void;
 }
 
-export function CharacterList({ page, search }: CharacterListProps) {
-  const { characters, totalPages, loading, error } = useCharacters(page, search);
+export function CharacterList({ page, search, onRetryFocus }: CharacterListProps) {
+  const { characters, totalPages, loading, error, retry } = useCharacters(page, search);
   const [searchParams] = useSearchParams();
   const location = useLocation();
 
@@ -20,7 +22,16 @@ export function CharacterList({ page, search }: CharacterListProps) {
         <output>Loading characters…</output>
       </p>
     );
-  if (error) return <p role="alert">{error}</p>;
+  if (error)
+    return (
+      <RequestError
+        message={error}
+        onRetry={() => {
+          onRetryFocus();
+          retry();
+        }}
+      />
+    );
   if (page > 1 && page > totalPages) {
     const correctedParams = new URLSearchParams(searchParams);
     correctedParams.set('page', '1');

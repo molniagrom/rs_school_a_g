@@ -13,7 +13,8 @@ function pending(key: string): CharactersState {
 }
 
 export function useCharacters(page: number, search: string) {
-  const key = JSON.stringify([page, search]);
+  const [attempt, setAttempt] = useState(0);
+  const key = JSON.stringify([page, search, attempt]);
   const [state, setState] = useState<CharactersState>(() => pending(key));
   if (state.key !== key) setState(pending(key));
 
@@ -42,5 +43,6 @@ export function useCharacters(page: number, search: string) {
     };
   }, [key, page, search]);
 
-  return state.key === key ? state : pending(key);
+  const current = state.key === key ? state : pending(key);
+  return { ...current, retry: () => setAttempt((previous) => previous + 1) };
 }

@@ -24,7 +24,8 @@
 }
 
 .search button,
-.pagination button {
+.pagination button,
+.requestError button {
   min-height: 44px;
   padding: 0.6rem 1rem;
   border: 1px solid var(--accent-primary);
@@ -36,7 +37,8 @@
 }
 
 .search button:hover,
-.pagination button:hover:not(:disabled) {
+.pagination button:hover:not(:disabled),
+.requestError button:hover {
   background: var(--bg-surface-hover);
 }
 

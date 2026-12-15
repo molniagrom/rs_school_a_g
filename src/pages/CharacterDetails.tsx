@@ -3,16 +3,22 @@ import { Link, useParams, useSearchParams } from 'react-router';
 import styles from './Pages.module.css';
 import { useCharacter } from '../characters/useCharacter';
 import { CharacterPortrait } from './CharacterPortrait';
+import { RequestError } from '../characters/RequestError';
 
 export function CharacterDetails() {
   const { id } = useParams();
   const [searchParams] = useSearchParams();
   const headingRef = useRef<HTMLHeadingElement>(null);
-  const { character, loading, error } = useCharacter(id ?? '');
+  const { character, loading, error, retry } = useCharacter(id ?? '');
 
   useEffect(() => {
     if (id) headingRef.current?.focus();
   }, [id]);
+
+  const retryRequest = () => {
+    headingRef.current?.focus();
+    retry();
+  };
 
   return (
     <section className={`${styles.panel} ${styles.details}`} aria-label="Character details">
@@ -25,7 +31,12 @@ export function CharacterDetails() {
           <output>Loading character…</output>
         </p>
       )}
-      {error && <p role="alert">{error}</p>}
+      {error &&
+        (error === 'Character not found.' ? (
+          <p role="alert">{error}</p>
+        ) : (
+          <RequestError message={error} onRetry={retryRequest} />
+        ))}
       {character && (
         <div>
           <CharacterPortrait key={character.image} src={character.image} name={character.name} />

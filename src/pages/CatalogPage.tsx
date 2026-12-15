@@ -43,7 +43,11 @@ export function CatalogPage() {
           <p>Page: {searchParams.get('page')}</p>
           <p>Search: {searchParams.get('search') || 'All characters'}</p>
           <SearchForm search={searchParams.get('search') ?? ''} />
-          <CharacterList page={page} search={searchParams.get('search') ?? ''} />
+          <CharacterList
+            page={page}
+            search={searchParams.get('search') ?? ''}
+            onRetryFocus={() => headingRef.current?.focus()}
+          />
         </section>
         <Outlet />
       </div>
