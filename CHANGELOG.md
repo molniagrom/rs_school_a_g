@@ -1,1 +1,76 @@
 # Decision log — Character Catalog (Task 2)
+
+## 2026-12-15 — Fix Playwright configuration type checking
+
+- **Did:** Added explicit Node 24 type definitions and included `playwright.config.ts` and `e2e` in the TypeScript project. The production build now type-checks these files as well.
+- **Decision & justification:** The student reported an IDE error for `process`; investigation confirmed missing Node types and missing Playwright files in the compiler include list. This corrects tooling configuration.
+- **Concepts explained:** Playwright running a test does not replace TypeScript checking its configuration; files outside `include` escaped the previous build check.
+- **TODO:** Continue the routing task after validating the updated build.
+
+## 2026-12-15 — Prepare the routing branch and review the environment
+
+- **Did:** Created `routing_molniagrom` from `origin/routing` at `7cfdfeb`. Confirmed Task 1 remains at `0057ae7`, matching its GitHub branch. Installed frozen dependencies with Node 24.24.0 and pnpm 12.4.1. Added Windows session instructions, PR CI for `routing`, and isolated E2E preview startup. Tested and discarded an ineffective `.npmrc` engine guard for the installed pnpm executable.
+- **Options considered:** Reviewed the prepared environment against branch provenance, reproducible installation, runtime requirements, PR checks, and stale-server risks.
+- **Decision & justification:** The student requested stage 1 preparation and then adversarial review with fixes. These changes correct tooling and record the work; application design decisions have not been made.
+- **Concepts explained:** A session PATH change does not update future terminals. Starter smoke tests and coverage validate the scaffold only. E2E must exercise its own production build.
+- **Validation:** Initial test, lint, format, build, harness, and Chromium smoke test passed. Offline frozen reinstallation and coverage passed during review. Final checks are recorded in `docs/STAGE-1-REVIEW.md`.
+- **Skills used:** code-reviewer.
+- **TODO:** Router, mode, URL schema, unit testing strategy, and E2E scope remain unresolved (not student's call): they were not chosen during environment preparation. Revisit before their respective implementation steps.
+
+## 2026-12-15 — Choose React Router
+
+- **Did:** Discussed React Router and TanStack Router; recorded the student's router choice.
+- **Options considered:** React Router and TanStack Router; compared routing APIs, URL parameters, typing, and data loading, with official documentation links.
+- **Decision & justification:** The student chose React Router: "хочу сначала разобраться с обычной маршрутизацией и параметрами URL".
+- **Concepts explained:** Declarative and data modes differ in responsibility for loading route data and coordinating navigation states.
+- **TODO:** Mode remains unresolved: the student requested an explanation before choosing. URL schema and test strategies will be discussed separately.
+
+## 2026-12-15 — Choose declarative mode
+
+- **Did:** Discussed declarative and data modes; recorded the student's mode choice.
+- **Options considered:** Component-driven requests in declarative mode and route loaders in data mode; compared where data, loading, errors, and navigation are coordinated.
+- **Decision & justification:** The student chose declarative mode: "хочу сначала разобраться, как компоненты реагируют на URL и управляют загрузкой данных через хуки".
+- **Concepts explained:** In declarative mode, components read route values and application hooks manage requests and their lifecycle.
+- **TODO:** Choose the URL schema next, then outline nested layouts and implement the route skeleton. Test strategies remain to be discussed.
+
+## 2026-12-15 — Choose the URL schema
+
+- **Did:** Compared pagination in search parameters versus the route path; recorded the student's choice of option A.
+- **Options considered:** `/characters/42?page=2&search=rick` versus `/characters/page/2/42?search=rick`; considered preserving list state and nested details.
+- **Decision & justification:** The student chose page and search in query parameters and character ID in the path: "Так мне понятнее".
+- **Concepts explained:** Query parameters describe the list state; a dynamic child route identifies the selected character. Shared and catalog layouts each have their own Outlet.
+- **TODO:** Discuss the route tree and responsibilities before implementing its skeleton. Test strategies remain open.
+
+## 2026-12-15 — Build the route skeleton
+
+- **Decision & justification:** The student confirmed that the list stays in CatalogPage so opening details does not hide it, and Outlet displays the selected character alongside it. The student chose redirecting `/` to `/characters?page=1` and requested the route skeleton.
+- **Did:** Added React Router 8.5.4, the shared layout, catalog with nested details, About and 404 placeholders, and root redirect. Missing page defaults to 1 without losing the selected ID or search. Added focused route skeleton checks; catalog data and controls remain placeholders.
+- **Concepts explained:** The outer Outlet selects an application page; the catalog Outlet selects details. Closing details preserves list search parameters.
+- **Validation:** Build, lint, formatting, harness and diff checks passed. Five RTL tests cover the catalog entry, nested details and close, default page insertion, About navigation, and unknown nested URL. Existing Chromium smoke test passed against the production build.
+- **TODO:** Connect API data after reviewing the skeleton; decide behavior for invalid URL values and the full test strategy separately.
+
+## 2026-12-15 — Choose the noir visual style and CSS Modules
+
+- **Did:** Applied the supplied graphite/slate/cognac palette to the shared navigation, catalog, detail panel, About, and 404. Component styles use CSS Modules; global CSS holds tokens and baseline rules. Added responsive typography, visible keyboard focus, hover states, and reduced-motion handling.
+- **Options considered:** The student supplied a complete palette and explicitly selected CSS Modules; no alternative styling approach was requested.
+- **Decision & justification:** The student chose «интеллектуального нуара и мужского минимализма»: restrained graphite and slate surfaces, warm alabaster text, and a limited cognac accent to preserve «магия дорогого минимализма». Explicit instruction: «используй module css».
+- **Concepts explained:** Global custom properties provide shared semantic colors; CSS Modules scope component styles without changing routing or data ownership.
+- **Skills used:** frontend-design, frontend-development.
+- **Validation:** Visually inspected the catalog and detail panels at 1280px and 375px and About at 1280px. Five RTL tests and the production build passed. Lint, formatting, and harness checks passed before concurrent character-loading edits appeared. A later lint run reported issues in those concurrent changes. E2E did not complete while launching Chromium and was interrupted; no E2E pass is claimed.
+- **TODO:** Recheck the full application after parallel character-loading work is finished. API behavior and the full test strategy remain outside this styling step.
+
+## 2026-12-15 — Load the URL-driven character list
+
+- **Decision & justification:** The student chose to correct invalid page values to the first page while preserving search, and requested implementation of the list hook. Earlier decisions place page/search in the URL and requests in application hooks under declarative mode.
+- **Did:** Added `useCharacters(page, search)` with loading/error/empty states, request cleanup, and protection against stale results; connected it to the catalog using the Rick and Morty character endpoint. Added typed response validation, links to nested detail placeholders, CSS Modules matching the existing palette, and URL correction for missing/invalid/duplicate page values. Existing route tests now mock all network calls.
+- **Concepts explained:** The page component validates URL values. Primitive page/search dependencies trigger requests; ID-only navigation does not. Requests are tied to their parameters and cancelled on cleanup.
+- **Validation:** Build, lint, formatting, harness and whitespace checks passed. All 19 tests passed with mocked network, including invalid URL correction, successful/empty/error responses, cancellation, stale response protection and no list refetch on detail navigation. Statements: 96.72%, branches: 96.72%, functions: 100%, lines: 100%. Live API availability is not guaranteed by mocked tests.
+- **TODO:** Full search and pagination controls and fetched character details remain future steps. A positive page beyond the API's available range is distinct from a syntactically invalid page.
+
+## 2026-12-15 — Adversarial review of the noir styling
+
+- **Decision & justification:** The student requested adversarial review, fixes for identified defects, and a report. Existing palette and CSS Modules decisions remain in force.
+- **Did:** Confirmed unfiltered character images, low-contrast text selection on accent buttons, and offscreen mobile details without focus transfer. Applying targeted corrections within the existing components.
+- **Concepts explained:** A global selection color must work on accent surfaces too; a route change alone does not move keyboard focus to newly displayed detail content.
+- **Skills used:** code-reviewer, frontend-design, frontend-development.
+- **TODO:** Verify fixes, rerun project checks, and record review limits in docs/STYLE-ADVERSARIAL-REVIEW.md.

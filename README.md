@@ -46,6 +46,24 @@ About, 404), unit tests, and **end-to-end tests** (Playwright, introduced in thi
 
 ## Quick start
 
+On this Windows workstation, a new PowerShell session selects Node 22 first. Select the
+installed Node 24 for the current session before running project commands:
+
+```powershell
+$env:PATH = "$env:LOCALAPPDATA\pnpm\bin;" + $env:PATH
+node --version # must print v24.x or newer
+pnpm --version # expected: 12.4.1
+pnpm install --frozen-lockfile
+```
+
+This changes only the current terminal session. On another machine, use its Node version
+manager to select the version in `.nvmrc`. Verify the version explicitly: the installed
+pnpm 12 executable can complete installation even while `pnpm exec node --version`
+still resolves to Node 22.
+
+E2E always starts its own production preview. Stop any server using port 4173 before
+running it; an occupied port causes a failure instead of testing a different running app.
+
 ```sh
 pnpm install     # install dependencies + set up Husky hooks
 pnpm dev         # start Vite dev server
