@@ -50,8 +50,6 @@ function setup(path: string) {
   return { user: userEvent.setup(), fetchMock };
 }
 
-afterEach(() => vi.unstubAllGlobals());
-
 describe('Pagination history', () => {
   it('preserves filters and selected ID through Next, Back, Forward and Previous', async () => {
     const { user } = setup('/characters/42?page=2&search=rick&tag=kept');

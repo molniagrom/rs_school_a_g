@@ -34,8 +34,6 @@ function mount(path: string) {
   return userEvent.setup();
 }
 
-afterEach(() => vi.unstubAllGlobals());
-
 describe('About and route 404', () => {
   it('shows the author and course link', () => {
     mount('/about');

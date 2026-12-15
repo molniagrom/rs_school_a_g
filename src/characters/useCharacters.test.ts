@@ -12,8 +12,6 @@ function response(name = 'Rick') {
   return new Response(JSON.stringify({ info: { pages: 3 }, results: [{ ...character, name }] }));
 }
 
-afterEach(() => vi.unstubAllGlobals());
-
 describe('Character requests', () => {
   it('loads a page, encodes search and does not refetch unchanged parameters', async () => {
     const fetchMock = vi.fn().mockResolvedValue(response());

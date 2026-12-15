@@ -13,8 +13,6 @@ beforeEach(() => {
       ),
   );
 });
-afterEach(() => vi.unstubAllGlobals());
-
 describe('App', () => {
   it('renders the starting heading', () => {
     render(

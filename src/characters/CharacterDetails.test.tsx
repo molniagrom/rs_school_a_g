@@ -16,8 +16,6 @@ function response(id: number) {
   );
 }
 
-afterEach(() => vi.unstubAllGlobals());
-
 describe('Selected character photo', () => {
   it('loads the photo by route ID on direct entry and preserves filters on close', async () => {
     const fetchMock = vi

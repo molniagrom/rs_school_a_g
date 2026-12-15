@@ -43,8 +43,6 @@ function setup(path = '/characters?page=1') {
   return userEvent.setup();
 }
 
-afterEach(() => vi.unstubAllGlobals());
-
 describe('Keyboard focus regressions', () => {
   it('keeps search input focus after submitting with Enter', async () => {
     const user = setup();
