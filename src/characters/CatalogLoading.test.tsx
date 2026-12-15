@@ -1,0 +1,73 @@
+import { render, screen, waitFor } from '@testing-library/react';
+import { MemoryRouter, useLocation } from 'react-router';
+import userEvent from '@testing-library/user-event';
+import { App } from '../App';
+
+function LocationLabel() {
+  const location = useLocation();
+  return (
+    <output aria-label="Current URL">
+      {location.pathname}
+      {location.search}
+    </output>
+  );
+}
+
+afterEach(() => vi.unstubAllGlobals());
+
+describe('Catalog URL validation', () => {
+  it.each(['abc', '0', '-1', '1.5', '', '9007199254740992', '1&page=2'])(
+    'replaces invalid page %s and preserves search and selected ID',
+    async (page) => {
+      const fetchMock = vi.fn().mockResolvedValue(new Response(null, { status: 404 }));
+      vi.stubGlobal('fetch', fetchMock);
+      render(
+        <MemoryRouter initialEntries={[`/characters/42?page=${page}&search=rick`]}>
+          <App />
+          <LocationLabel />
+        </MemoryRouter>,
+      );
+      expect(screen.getByLabelText('Current URL')).toHaveTextContent(
+        '/characters/42?page=1&search=rick',
+      );
+      await waitFor(() => expect(fetchMock).toHaveBeenCalledTimes(1));
+      expect(new URL(String(fetchMock.mock.calls[0]?.[0])).searchParams.get('page')).toBe('1');
+    },
+  );
+});
+
+describe('Loaded catalog', () => {
+  it('renders fetched characters and keeps the list when opening details', async () => {
+    const fetchMock = vi.fn().mockResolvedValue(
+      new Response(
+        JSON.stringify({
+          info: { pages: 3 },
+          results: [
+            {
+              id: 42,
+              name: 'Rick Sanchez',
+              image: 'https://example.com/rick.png',
+              status: 'Alive',
+              species: 'Human',
+            },
+          ],
+        }),
+      ),
+    );
+    vi.stubGlobal('fetch', fetchMock);
+    const user = userEvent.setup();
+    render(
+      <MemoryRouter initialEntries={['/characters?page=2&search=rick']}>
+        <App />
+      </MemoryRouter>,
+    );
+    expect(screen.getByRole('status')).toHaveTextContent('Loading characters');
+    const link = await screen.findByRole('link', { name: /Rick Sanchez/u });
+    expect(link).toHaveAttribute('href', '/characters/42?page=2&search=rick');
+    await user.click(link);
+    expect(screen.getByText('Character ID: 42')).toBeInTheDocument();
+    expect(screen.getByRole('heading', { name: 'Character details' })).toHaveFocus();
+    expect(screen.getByRole('link', { name: /Rick Sanchez/u })).toBeInTheDocument();
+    expect(fetchMock).toHaveBeenCalledTimes(1);
+  });
+});

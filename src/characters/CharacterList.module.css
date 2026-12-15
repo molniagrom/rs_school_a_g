@@ -1,0 +1,48 @@
+.list {
+  display: grid;
+  gap: 0.75rem;
+  padding: 0;
+  list-style: none;
+}
+
+.card {
+  display: flex;
+  gap: 1rem;
+  align-items: center;
+  padding: 0.75rem;
+  border: 1px solid var(--border-subtle);
+  border-radius: 4px;
+  color: var(--text-primary);
+  text-decoration: none;
+  overflow-wrap: anywhere;
+}
+
+.card:hover {
+  background: var(--bg-surface-hover);
+  border-color: var(--border-accent);
+}
+
+.card img {
+  flex-shrink: 0;
+  border-radius: 3px;
+  object-fit: cover;
+  filter: grayscale(85%) contrast(112%) brightness(95%);
+  transition: filter 300ms ease;
+}
+
+.card:hover img,
+.card:focus-visible img {
+  filter: grayscale(20%) contrast(105%) brightness(100%);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .card img {
+    transition: none;
+  }
+}
+
+.card span span {
+  display: block;
+  color: var(--text-secondary);
+  font-size: 0.875rem;
+}
