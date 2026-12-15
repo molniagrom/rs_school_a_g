@@ -155,6 +155,7 @@
 ## 2026-12-15 — Publish the reviewed routing task and open its PR
 
 - **Decision & justification:** The student explicitly authorized commits, push and a PR targeting routing without merging, and requested verification of CI, publication, direct character URLs and reload.
-- **Did:** Grouped the reviewed work into E2E scenarios/network isolation, publication-subpath support with regression tests/CI, and audit/testing documentation. Preparing to push routing_molniagrom and open its PR into routing.
+- **Did:** Pushed commits f964011, 07afca0 and dcbb8f4; opened PR #2 from routing_molniagrom into routing without merging. Added the published-result screenshot and updated the audit with hosted checks. The student supplied the deadline: 22 December 2026.
 - **Concepts explained:** Push CI, PR CI and Pages publication are separate runs; the deployed revision and deep-link behavior must be verified after publication.
-- **TODO:** Confirm remote checks and deployed behavior; record observed results in the PR. Do not merge or submit to RS App on the student's behalf.
+- **Validation:** Push CI 49595387622 and PR CI 49595493611 succeeded (check/e2e); Pages run 49595583689 published dcbb8f4 successfully. Live direct URLs for Jerry (id 5, search Smith) and Aqua Morty (id 21, page 2) survived reload with real loaded portraits. Verified list pagination, search reset, Back/Forward, closing details, About and hosted unknown-route recovery. An initial search request failed and remained failed after retry; subsequent direct entry/reload and another search/history run succeeded. Cause unconfirmed; public API availability remains external.
+- **TODO:** Publish this documentation/screenshot follow-up and verify its final CI/publication; keep final links in PR metadata to avoid documentation-only verification loops. The student submits PR #2 in RS App before 22.12.2026. Do not merge the PR or submit it on the student's behalf.
