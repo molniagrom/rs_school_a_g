@@ -70,7 +70,8 @@
 ## 2026-12-15 — Adversarial review of the noir styling
 
 - **Decision & justification:** The student requested adversarial review, fixes for identified defects, and a report. Existing palette and CSS Modules decisions remain in force.
-- **Did:** Confirmed unfiltered character images, low-contrast text selection on accent buttons, and offscreen mobile details without focus transfer. Applying targeted corrections within the existing components.
+- **Did:** Fixed unfiltered character images, low-contrast text selection on accent buttons, and offscreen mobile details without focus transfer. Added a focus regression assertion and documented evidence in `docs/STYLE-ADVERSARIAL-REVIEW.md`.
 - **Concepts explained:** A global selection color must work on accent surfaces too; a route change alone does not move keyboard focus to newly displayed detail content.
 - **Skills used:** code-reviewer, frontend-design, frontend-development.
-- **TODO:** Verify fixes, rerun project checks, and record review limits in docs/STYLE-ADVERSARIAL-REVIEW.md.
+- **Validation:** 19 tests, coverage thresholds, lint, production build, formatting, harness, and diff checks passed. Browser checks at 320, 768, and 1280px confirmed the fixes. The E2E smoke test passed, but the command exited 1 on a 30-second infrastructure teardown timeout.
+- **TODO:** Investigate Playwright teardown separately; full accessibility certification and the remaining catalog features were not part of this styling review.
