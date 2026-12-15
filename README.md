@@ -1,4 +1,14 @@
-# RS React — Task 2 starter (Routing, SPA)
+# Character Catalog — RS React Task 2 (Routing, SPA)
+
+Rick and Morty catalog by **molniagrom**. React Router declarative mode keeps `page`
+and `search` in the query string and the selected character ID in the nested route.
+The list stays visible beside the details. About, 404, loading/error states and retry
+actions are implemented.
+
+Working branch: `routing_molniagrom`; PR target: `routing`.
+Current requirements audit and publication status: [docs/TASK-2-AUDIT.md](./docs/TASK-2-AUDIT.md).
+
+## Starter reference
 
 A pre-configured starter for **Task 2** of the RS School React course (AI era). You build a small
 **Character Catalog** single-page app with client-side **routing** (paginated list, master-detail, search,
@@ -46,12 +56,31 @@ About, 404), unit tests, and **end-to-end tests** (Playwright, introduced in thi
 
 ## Quick start
 
+On this Windows workstation, a new PowerShell session selects Node 22 first. Select the
+installed Node 24 for the current session before running project commands:
+
+```powershell
+$env:PATH = "$env:LOCALAPPDATA\pnpm\bin;" + $env:PATH
+node --version # must print v24.x or newer
+pnpm --version # expected: 12.4.1
+pnpm install --frozen-lockfile
+```
+
+This changes only the current terminal session. On another machine, use its Node version
+manager to select the version in `.nvmrc`. Verify the version explicitly: the installed
+pnpm 12 executable can complete installation even while `pnpm exec node --version`
+still resolves to Node 22.
+
+E2E always starts its own production preview. Stop any server using port 4173 before
+running it; an occupied port causes a failure instead of testing a different running app.
+
 ```sh
 pnpm install     # install dependencies + set up Husky hooks
 pnpm dev         # start Vite dev server
 pnpm test        # run Vitest (unit/component) once
 pnpm coverage    # run unit tests with coverage (statements >= 80% required)
 pnpm e2e         # run Playwright end-to-end tests (builds + serves the app)
+pnpm e2e:pages   # check the GitHub Pages subpath (builds + serves on port 4174)
 pnpm lint        # Oxlint
 pnpm format      # Oxfmt (check); pnpm format:fix to write
 pnpm build       # type-check + production build
@@ -61,13 +90,18 @@ pnpm build       # type-check + production build
 
 ## What's already set up
 
+Current unit/component test scope, network isolation and coverage results are documented in
+[`docs/TESTING.md`](./docs/TESTING.md).
+Playwright scenarios and fixture/network boundaries are described in [`docs/E2E.md`](./docs/E2E.md).
+
 - **Vite + React 19 + TypeScript** (`strict`, no `any`, no `ts-ignore`).
 - **Oxlint** (`.oxlintrc.json` — recommended + React/TypeScript/jsx-a11y) as the linter.
 - **Oxfmt** (`.oxfmtrc.json`) as the formatter — one unified oxc toolchain with Oxlint.
-- **Vitest + React Testing Library + jsdom + jest-dom** for unit/component tests (a smoke test is in
-  `src/App.test.tsx` — replace it with real tests).
-- **Playwright** for end-to-end tests (config in `playwright.config.ts`, specs in `e2e/`; a smoke spec is
-  included). Vitest owns `src/**`, Playwright owns `e2e/**` — separate globs.
+- **Vitest + React Testing Library + jsdom + jest-dom** for unit/component behavior tests under `src/`.
+- **Playwright** for 12 end-to-end scenarios against the production build (config in
+  `playwright.config.ts`) and 3 additional subpath scenarios (`playwright.pages.config.ts`),
+  with specs and shared network fixtures in `e2e/`. Vitest owns `src/**`,
+  Playwright owns `e2e/**` — separate globs.
 - **Husky** hooks: pre-commit runs `verify:harness` + `lint` + `format`, pre-push runs
   `verify:harness` + `test`. (E2E runs in CI, not in local hooks — browser downloads are heavy.)
 - **Per-assistant enforcement hooks** (on top of the instruction files below):

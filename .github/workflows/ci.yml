@@ -2,6 +2,8 @@ name: CI
 
 on:
   push:
+  pull_request:
+    branches: [routing]
 
 permissions:
   contents: read
@@ -36,6 +38,7 @@ jobs:
       - run: pnpm install --frozen-lockfile
       - run: pnpm exec playwright install --with-deps chromium
       - run: pnpm e2e
+      - run: pnpm e2e:pages
       - uses: actions/upload-artifact@v4
         if: failure()
         with:

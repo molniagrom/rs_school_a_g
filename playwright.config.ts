@@ -19,20 +19,22 @@ const PORT = 4173;
 // https://playwright.dev/docs/test-configuration
 export default defineConfig({
   testDir: './e2e',
+  testIgnore: '**/pages-path.spec.ts',
   fullyParallel: true,
   forbidOnly: !!process.env.CI,
   retries: process.env.CI ? 2 : 0,
-  reporter: 'html',
+  reporter: [['html', { open: 'never' }]],
   use: {
+    serviceWorkers: 'block',
     baseURL: `http://localhost:${PORT}`,
     trace: 'on-first-retry',
   },
   projects: [{ name: 'chromium', use: { ...devices['Desktop Chrome'] } }],
   // E2E runs against the production build, matching how the app is graded.
   webServer: {
-    command: `pnpm build && pnpm preview --port ${PORT}`,
+    command: `pnpm build && pnpm preview --port ${PORT} --strictPort`,
     url: `http://localhost:${PORT}`,
-    reuseExistingServer: !process.env.CI,
+    reuseExistingServer: false,
     timeout: 120_000,
   },
 });

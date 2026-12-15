@@ -1,0 +1,44 @@
+:root {
+  color-scheme: dark;
+  --bg-primary: #121316;
+  --bg-surface: #1c1e24;
+  --bg-surface-hover: #262932;
+  --accent-primary: #c86d44;
+  --accent-primary-hover: #dc7f55;
+  --accent-primary-muted: rgba(200, 109, 68, 0.15);
+  --accent-secondary: #6c7a89;
+  --text-primary: #f0efea;
+  --text-secondary: #9ca3af;
+  --text-muted: #636975;
+  --text-on-accent: #121316;
+  --border-subtle: #2e323c;
+  --border-accent: rgba(200, 109, 68, 0.4);
+  --shadow-card: 0 10px 30px -10px rgba(0, 0, 0, 0.65);
+
+  font-family: 'Inter', 'Segoe UI', sans-serif;
+  color: var(--text-primary);
+  background: var(--bg-primary);
+  line-height: 1.6;
+  font-synthesis: none;
+  text-rendering: optimizeLegibility;
+  -webkit-font-smoothing: antialiased;
+}
+
+* {
+  box-sizing: border-box;
+}
+
+body {
+  min-width: 320px;
+  margin: 0;
+}
+
+::selection {
+  color: var(--text-primary);
+  background: var(--bg-surface-hover);
+}
+
+:focus-visible {
+  outline: 2px solid var(--accent-primary-hover);
+  outline-offset: 5px;
+}
