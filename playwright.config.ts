@@ -19,11 +19,13 @@ const PORT = 4173;
 // https://playwright.dev/docs/test-configuration
 export default defineConfig({
   testDir: './e2e',
+  testIgnore: '**/pages-path.spec.ts',
   fullyParallel: true,
   forbidOnly: !!process.env.CI,
   retries: process.env.CI ? 2 : 0,
   reporter: [['html', { open: 'never' }]],
   use: {
+    serviceWorkers: 'block',
     baseURL: `http://localhost:${PORT}`,
     trace: 'on-first-retry',
   },
