@@ -107,3 +107,20 @@
 - **Concepts explained:** A missing route, missing API resource, empty search and temporary network/server failure have different meanings and recovery paths.
 - **Validation:** All 41 tests passed. Added checks for About, three unknown route shapes, invalid/missing character IDs, network failure/retry, and isolated detail server failure/retry. Coverage: statements 98.67%, branches 95.57%, functions/lines 100%. Build, lint, formatting, harness, diff and production Chromium smoke checks passed. Live localhost checks confirmed direct `/arbitrary/missing-page` shows 404, About contains author/course link, missing ID 999999 leaves the list intact, and closing its error preserves `page=1&search=rick`. Transient failure/retry cases were verified with mocked network.
 - **TODO:** Stage 9 edits remain local. Continue with the full test-strategy review and E2E scenarios in stages 10 and 11; publication is stage 12.
+
+## 2026-12-15 — Complete unit and component verification
+
+- **Decision & justification:** The student requested stage 10 after committing and pushing stage 9. Commits `a138a91` and `48f4ad1` were pushed before this work. Continue the existing Vitest + RTL behavior tests with mocked fetch; no new testing library or application architecture is introduced.
+- **Did:** Added API contract, malformed JSON, invalid payload/ID, transport error, late rejection, pending-unmount and StrictMode tests. Added root-entry, loading-time pagination and unchanged-search history tests. Coverage now explicitly includes source TS/TSX; a default fetch guard detects unmocked requests even if the application catches them. Fixed the catalog/detail integration mock to provide separate fresh Response objects and verify successful details rather than only the route shell.
+- **Concepts explained:** Coverage measures executed code, not correctness of assertions. API boundary tests verify received data; component tests verify user-visible behavior. Browser E2E remains a separate layer.
+- **Validation:** All 76 tests in 10 files passed with coverage statements/functions/lines 100%, branches 98.23%. Build, lint, formatting, harness and diff checks passed. The network guard was challenged with a temporary test that failed as expected despite a caught fetch error; the probe was removed. Scope and limitations are recorded in `docs/TESTING.md`.
+- **TODO:** Stage 10 changes remain local. Decide full E2E scope and structure for stage 11 separately.
+
+## 2026-12-15 — Adversarial review of stages 9 and 10
+
+- **Decision & justification:** The student requested adversarial review and fixes for stages 9 and 10.
+- **Did:** Reproduced premature fetch mock restoration during automatic component cleanup, centralized cleanup before guard verification/restoration, and removed seven per-file early resets. Added an isolation regression and four retry lifecycle checks covering both hooks. Verified and rejected the suspicion that spec tests were included in coverage.
+- **Concepts explained:** Test isolation must cover effect cleanup as well as the test body. Missing retry scenarios are a test gap, not proof of a runtime defect.
+- **Skills used:** code-reviewer.
+- **Validation:** All 81 tests passed; coverage statements/functions/lines 100%, branches 98.23%. Build, lint, formatting, harness and diff checks passed. Temporary probes reproduced the cleanup defect and then confirmed detection of a caught unexpected cleanup request; probes were removed. No real network request was made by those probes.
+- **TODO:** Full E2E coverage remains for stage 11. Changes are local; report: `docs/STAGES-9-10-REVIEW.md`.

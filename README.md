@@ -79,6 +79,9 @@ pnpm build       # type-check + production build
 
 ## What's already set up
 
+Current unit/component test scope, network isolation and coverage results are documented in
+[`docs/TESTING.md`](./docs/TESTING.md).
+
 - **Vite + React 19 + TypeScript** (`strict`, no `any`, no `ts-ignore`).
 - **Oxlint** (`.oxlintrc.json` — recommended + React/TypeScript/jsx-a11y) as the linter.
 - **Oxfmt** (`.oxfmtrc.json`) as the formatter — one unified oxc toolchain with Oxlint.
