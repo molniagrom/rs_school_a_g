@@ -124,3 +124,37 @@
 - **Skills used:** code-reviewer.
 - **Validation:** All 81 tests passed; coverage statements/functions/lines 100%, branches 98.23%. Build, lint, formatting, harness and diff checks passed. Temporary probes reproduced the cleanup defect and then confirmed detection of a caught unexpected cleanup request; probes were removed. No real network request was made by those probes.
 - **TODO:** Full E2E coverage remains for stage 11. Changes are local; report: `docs/STAGES-9-10-REVIEW.md`.
+
+## 2026-12-15 — Choose E2E structure and deterministic API responses
+
+- **Options considered:** Direct locators/assertions with shared data fixtures versus Page Objects; intercepted API responses versus the live public API.
+- **Decision & justification:** The student selected "Прямые getByRole/expect внутри каждого сценария, с общими фикстурами данных" and "Перехватываем API-запросы и возвращаем фиксированные ответы: результат не зависит от внешнего сервиса".
+- **Did:** Commits `d030c25`, `5f8b17e`, and `ab597cc` were pushed before E2E implementation. Replaced the starter smoke test with 12 user-journey specs in three files against the existing production build/preview server. Shared fixtures intercept API and image requests, reject unexpected external requests, and detect uncaught page errors. Added `docs/E2E.md` and updated test documentation.
+- **Concepts explained:** The browser executes the built app and real routing/history; fixtures stabilize external data. Assertions wait for visible outcomes rather than fixed delays.
+- **Validation:** All 12 headless Chromium E2E scenarios passed against the production build (final run: 13.3 s, exit 0). Includes desktop side-by-side panel geometry and loaded fixture image, pagination/search Back/Forward, direct-detail reload, delayed details and server-error retry. All 81 Vitest tests passed; build/type checking, lint, formatting, harness and diff checks passed. API data and image pixels are fixtures; deployed-host fallback is not covered by localhost checks.
+- **TODO:** Stage 11 changes remain local. Stage 12: publication, deployed deep links, CI verification and PR submission preparation.
+
+## 2026-12-15 — Adversarial review of Playwright scenarios
+
+- **Decision & justification:** The student requested adversarial review and fixes for stage 11. Retain direct role-based assertions and deterministic intercepted API data.
+- **Did:** Reproduced and fixed three false-positive paths: unexpected POST accepted by the fixture, stale page-three data accepted by the last Previous URL-only assertion, and the wrong portrait accepted by a dimensions-only assertion. Added exact list/photo assertions, context-wide request validation/routing, blocked service workers and SPA document-load checks. Retained the chosen direct-locator structure.
+- **Concepts explained:** A correct URL does not prove correct results; a loaded image does not prove it belongs to the selected ID. A permissive mock can hide an invalid request method.
+- **Skills used:** code-reviewer.
+- **Validation:** Three temporary probes passed despite incorrect data before fixes and produced three expected failures with the stronger checks. Probes were removed. The main 12 E2E tests then passed (9.2 s, exit 0), as did all 81 Vitest tests, build/type checking, lint, formatting, harness and diff checks. Evidence and limits: `docs/STAGE-11-REVIEW.md`.
+- **TODO:** Stage 11/review changes remain local. Hosted CI, deployment and deployed deep links remain for stage 12.
+
+## 2026-12-15 — Check the complete task against current requirements
+
+- **Decision & justification:** The student requested a complete requirements/penalties audit and corrections. Existing GitHub Pages publication uses `/rs_school_a_g/routing/`; adapting the router to the Vite build base corrects that existing hosting configuration.
+- **Did:** Confirmed the published module currently renders application 404 because BrowserRouter lacks basename. Connected basename to Vite BASE_URL; added a separate production-subpath regression suite and its CI command. Updated README and prepared `docs/TASK-2-AUDIT.md` with requirement/penalty evidence and publication gaps. GitHub repository is public and the working branch descends from routing; no Task 2 PR exists yet. Latest remote CI is green for `ab597cc`, predating local E2E changes.
+- **Concepts explained:** Vite asset base and router basename must agree. Local green tests do not prove that the latest revision is published or checked in a PR.
+- **Skills used:** code-reviewer.
+- **Validation:** All 81 Vitest tests passed; coverage statements/functions/lines 100%, branches 98.23%. Main E2E 12/12 passed (7.4 s); publication-subpath E2E 3/3 passed (4.6 s). Initial subpath runner failed because preview lacked the build's base flag; corrected the runner to serve the same base. Local prefix tests exercise the basename fix but do not prove hosted fallback. Type checking/build, lint, formatting, harness and diff checks passed.
+- **TODO:** Changes remain local. Push the reviewed changes, confirm current CI and deployment, retest hosted direct links/reload, then open a PR into routing with live link, screenshot, dates and self-check. Do not merge the PR. Cross-check submission and the student's ability to explain the implementation remain separate from automated checks.
+
+## 2026-12-15 — Publish the reviewed routing task and open its PR
+
+- **Decision & justification:** The student explicitly authorized commits, push and a PR targeting routing without merging, and requested verification of CI, publication, direct character URLs and reload.
+- **Did:** Grouped the reviewed work into E2E scenarios/network isolation, publication-subpath support with regression tests/CI, and audit/testing documentation. Preparing to push routing_molniagrom and open its PR into routing.
+- **Concepts explained:** Push CI, PR CI and Pages publication are separate runs; the deployed revision and deep-link behavior must be verified after publication.
+- **TODO:** Confirm remote checks and deployed behavior; record observed results in the PR. Do not merge or submit to RS App on the student's behalf.
