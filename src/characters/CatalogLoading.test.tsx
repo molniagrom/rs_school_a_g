@@ -13,8 +13,6 @@ function LocationLabel() {
   );
 }
 
-afterEach(() => vi.unstubAllGlobals());
-
 describe('Catalog URL validation', () => {
   it.each(['abc', '0', '-1', '1.5', '', '9007199254740992', '1&page=2'])(
     'replaces invalid page %s and preserves search and selected ID',
@@ -41,22 +39,26 @@ describe('Catalog URL validation', () => {
 
 describe('Loaded catalog', () => {
   it('renders fetched characters and keeps the list when opening details', async () => {
-    const fetchMock = vi.fn().mockResolvedValue(
-      new Response(
-        JSON.stringify({
-          info: { pages: 3 },
-          results: [
-            {
-              id: 42,
-              name: 'Rick Sanchez',
-              image: 'https://example.com/rick.png',
-              status: 'Alive',
-              species: 'Human',
-            },
-          ],
-        }),
-      ),
-    );
+    const character = {
+      id: 42,
+      name: 'Rick Sanchez',
+      image: 'https://example.com/rick.png',
+      status: 'Alive',
+      species: 'Human',
+    };
+    const fetchMock = vi
+      .fn<typeof fetch>()
+      .mockImplementation((input) =>
+        Promise.resolve(
+          new Response(
+            JSON.stringify(
+              new URL(String(input)).pathname.endsWith('/42')
+                ? character
+                : { info: { pages: 3 }, results: [character] },
+            ),
+          ),
+        ),
+      );
     vi.stubGlobal('fetch', fetchMock);
     const user = userEvent.setup();
     render(
@@ -71,6 +73,14 @@ describe('Loaded catalog', () => {
     expect(screen.getByText('Character ID: 42')).toBeInTheDocument();
     expect(screen.getByRole('heading', { name: 'Character details' })).toHaveFocus();
     expect(screen.getByRole('link', { name: /Rick Sanchez/u })).toBeInTheDocument();
+    expect(await screen.findByRole('img', { name: 'Rick Sanchez' })).toHaveAttribute(
+      'src',
+      character.image,
+    );
+    expect(screen.queryByRole('alert')).not.toBeInTheDocument();
     expect(fetchMock).toHaveBeenCalledTimes(2);
+    expect(
+      fetchMock.mock.calls.filter(([url]) => new URL(String(url)).pathname.endsWith('/character')),
+    ).toHaveLength(1);
   });
 });
