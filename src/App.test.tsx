@@ -4,7 +4,14 @@ import userEvent from '@testing-library/user-event';
 import { App } from './App';
 
 beforeEach(() => {
-  vi.stubGlobal('fetch', vi.fn().mockResolvedValue(new Response(null, { status: 404 })));
+  vi.stubGlobal(
+    'fetch',
+    vi
+      .fn()
+      .mockImplementation(() =>
+        Promise.resolve(new Response(JSON.stringify({ info: { pages: 3 }, results: [] }))),
+      ),
+  );
 });
 afterEach(() => vi.unstubAllGlobals());
 
