@@ -20,7 +20,7 @@
     },
     "stock": 8,
     "rating": 4.9,
-    "image": "/images/thirium-regulator.svg"
+    "image": "/images/thirium-regulator.jpeg"
   },
   {
     "id": "optic-module",
@@ -43,7 +43,7 @@
     },
     "stock": 5,
     "rating": 4.8,
-    "image": "/images/optic-module.svg"
+    "image": "/images/optic-module.jpeg"
   },
   {
     "id": "neural-core",
@@ -66,7 +66,7 @@
     },
     "stock": 3,
     "rating": 5,
-    "image": "/images/neural-core.svg"
+    "image": "/images/neural-core.jpeg"
   },
   {
     "id": "tactile-hand",
@@ -89,7 +89,7 @@
     },
     "stock": 6,
     "rating": 4.9,
-    "image": "/images/tactile-hand.svg"
+    "image": "/images/tactile-hand.jpeg"
   },
   {
     "id": "audio-processor",
@@ -112,29 +112,75 @@
     },
     "stock": 10,
     "rating": 4.7,
-    "image": "/images/audio-processor.svg"
+    "image": "/images/audio-processor.jpeg"
   },
   {
-    "id": "spinal-interface",
-    "code": "SI-700",
+    "id": "synthetic-heart",
+    "code": "SH-500",
     "name": {
-      "en": "Spinal interface",
-      "ru": "Спинальный интерфейс"
+      "en": "Synthetic heart",
+      "ru": "Синтетическое сердце"
     },
     "description": {
-      "en": "Move with intention. Seamless coordination from thought to motion.",
-      "ru": "Движение с намерением. Точная координация от мысли до действия."
+      "en": "A responsive cardiac system designed to keep pace with every moment.",
+      "ru": "Адаптивная сердечная система, которая подстраивается под каждый момент."
+    },
+    "category": {
+      "en": "Circulatory systems",
+      "ru": "Системы циркуляции"
+    },
+    "prices": {
+      "USD": 315000,
+      "EUR": 289000
+    },
+    "stock": 4,
+    "rating": 4.9,
+    "image": "/images/synthetic-heart.jpeg"
+  },
+  {
+    "id": "prosthetic-leg",
+    "code": "PL-240",
+    "name": {
+      "en": "Prosthetic leg",
+      "ru": "Протез ноги"
+    },
+    "description": {
+      "en": "Balanced power and natural movement in every step.",
+      "ru": "Сбалансированная сила и естественное движение в каждом шаге."
     },
     "category": {
       "en": "Motor systems",
       "ru": "Двигательные системы"
     },
     "prices": {
-      "USD": 189000,
-      "EUR": 175000
+      "USD": 174000,
+      "EUR": 159000
     },
-    "stock": 0,
+    "stock": 7,
     "rating": 4.8,
-    "image": "/images/spinal-interface.svg"
+    "image": "/images/prosthetic-leg.jpeg"
+  },
+  {
+    "id": "led-module",
+    "code": "LM-110",
+    "name": {
+      "en": "LED module",
+      "ru": "Световой модуль"
+    },
+    "description": {
+      "en": "A compact light ring for clear visual signals and precise integration.",
+      "ru": "Компактное световое кольцо для чёткой индикации и точной интеграции."
+    },
+    "category": {
+      "en": "Sensory systems",
+      "ru": "Сенсорные системы"
+    },
+    "prices": {
+      "USD": 28500,
+      "EUR": 25900
+    },
+    "stock": 12,
+    "rating": 4.7,
+    "image": "/images/led-module.jpeg"
   }
 ]
