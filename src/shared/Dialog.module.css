@@ -1,0 +1,40 @@
+.dialog {
+  color: var(--text-primary);
+  background: var(--bg-surface);
+  border: 1px solid var(--border-subtle);
+  width: min(600px, calc(100% - 32px));
+  padding: 32px;
+  max-height: 90dvh;
+  overflow: auto;
+}
+.dialog::backdrop {
+  background: rgb(0 0 0 / 65%);
+  backdrop-filter: blur(4px);
+}
+.drawer {
+  margin: 0 0 0 auto;
+  width: min(560px, 100%);
+  height: 100dvh;
+  max-height: 100dvh;
+  border-width: 0 0 0 1px;
+}
+.heading {
+  display: flex;
+  justify-content: space-between;
+  gap: 20px;
+  align-items: center;
+  margin-bottom: 32px;
+}
+.heading h2 {
+  font-size: 32px;
+  margin: 0;
+}
+.heading button {
+  font-size: 28px;
+  min-width: 44px;
+}
+@media (max-width: 600px) {
+  .dialog {
+    padding: 20px;
+  }
+}
