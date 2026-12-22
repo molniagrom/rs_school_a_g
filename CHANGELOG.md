@@ -1,5 +1,12 @@
 # Decision log — Mini-shop (Task 3)
 
+## 2026-12-22 — Final hosted verification and branch isolation
+
+- **Did:** Verified automatic production deployment from commit 75a5e20 and reran all 24 E2E scenarios successfully against the stable public URL. PR #3 is ready for review with passing check/e2e jobs.
+- **Finding:** Vercel attempted an unrelated pages-builds artifact branch, which failed because it has no package.json. Production was unaffected.
+- **Correction:** This project's Ignored Build Step builds state-management_molniagrom and manual releases, while skipping other Git branches. Failed deployment history was retained.
+- **Verification:** Production uses Node24 and the Task 3 branch. The public direct product route returns HTTP 200. App source was unchanged by this delivery refinement.
+
 ## 2026-12-22 — Vercel onboarding and production release
 
 - **Did:** Followed the user's requested Vercel setup guide, retained the existing plugin guidance, added the official user-wide MCP endpoint, and verified successful CLI login as molniagrom. The user completed both device authorisation and the separate MCP OAuth consent for android-biocomponents.

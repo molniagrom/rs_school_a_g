@@ -43,6 +43,13 @@ and was then promoted to the project's stable public URL.
 
 No private project setting, paid add-on or unrelated project was changed. No new API key was created.
 
+Final verification confirmed that production was deployed automatically from Git commit 75a5e20 and
+passed all 24 hosted browser scenarios on the stable public URL. A separate failed preview came from
+pages-builds, a GitHub Pages artifact branch without package.json. The project-level Ignored Build Step
+now builds state-management_molniagrom or manual releases, while skipping other Git branches.
+Existing failed history was preserved. Exit-code semantics follow
+[Vercel project settings](https://vercel.com/docs/project-configuration/project-settings#ignored-build-step).
+
 ## Repeatable verification
 
 Run pnpm e2e:deployed against the stable URL. Set PLAYWRIGHT_BASE_URL to another HTTPS deployment to

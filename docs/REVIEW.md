@@ -82,6 +82,11 @@ versions reset with notification. Review selection is an intentional agreed demo
 
 ## External completion evidence
 
+Final hosted verification passed all 24 browser scenarios on the stable public URL for the automatic Git
+deployment of commit 75a5e20. An unrelated pages-builds preview failed because that artifact branch has
+no package.json. The project's Ignored Build Step now excludes other Git branches, preserving Task 3
+builds and manual releases. Production was unaffected by the unrelated preview failure.
+
 Draft PR [#3](https://github.com/molniagrom/rs_school_a_g/pull/3) targets state-management and has no merge conflicts.
 GitHub Actions [run 51074532767](https://github.com/molniagrom/rs_school_a_g/actions/runs/51074532767)
 passed check and e2e for implementation commit 5634967, including the final narrow-cart refinements.
