@@ -88,10 +88,14 @@ passed check and e2e for implementation commit 5634967, including the final narr
 The corresponding push workflow also passed. Node20 action deprecation annotations were addressed by
 using official Node24 action releases, preserving all existing quality gates.
 
-Vercel publication is awaiting the connection's team-access approval after a verified 403. A consent link was
-requested through the official integration. No live deployment has been claimed. The local Vercel CLI also
-has no saved credentials, so it cannot publish independently of user authorisation. The mentor preparation guide exists, while an actual
-student rehearsal and live session cannot be inferred from automated checks.
+Vercel CLI authentication was completed by the user and verified as molniagrom. The project is published at
+https://android-biocomponents.vercel.app/ using Node.js 24.x and production branch state-management_molniagrom.
+All 24 browser scenarios passed against the remote Node24 production deployment before promotion.
+Anonymous HTTPS requests verified direct routes, application/json for products.json, and SVG asset delivery.
+The previously configured app connector remains separately scoped; publication used the authorised CLI.
+The shared official Codex MCP endpoint was added globally and its OAuth flow completed successfully.
+See VERCEL-SETUP.md for the setup and verification limits. The mentor preparation guide exists, while an
+actual student rehearsal and live session cannot be inferred from automated checks.
 
 AI authored implementation, tests, documentation and illustration generation at the student's request.
 The decision log records the student's choices. This implementation authorship differs from the course's

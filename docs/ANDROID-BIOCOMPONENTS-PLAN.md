@@ -203,10 +203,10 @@ Completion evidence is green checks, coverage above the enforced floors, and rec
 
 ### 7. Prepare deployment and submission
 
-- [x] Update English README with setup, scope, decisions and verification. Live URL awaits deployment.
-- [ ] Prepare Vercel deployment and verify direct route visits and reloads on the deployed site.
+- [x] Update English README with setup, scope, decisions, verification and the live URL.
+- [x] Deploy to Vercel and verify direct route visits and reloads using all 24 E2E scenarios against the remote production build.
 - [x] Create draft PR #3 from state-management_molniagrom into state-management, complete provisional self-assessment and confirm green check/e2e jobs. Final submission remains dependent on deployment.
-- [ ] Publish with appropriate account access and authorisation. Leave the PR open.
+- [x] Publish with the user's authorised account at https://android-biocomponents.vercel.app/. Leave the PR open.
 
 Completion evidence is a working deployed URL and correctly targeted PR with green check and e2e jobs.
 

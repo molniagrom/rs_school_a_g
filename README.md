@@ -1,5 +1,7 @@
 # Android Biocomponents
 
+[Open the live storefront](https://android-biocomponents.vercel.app/)
+
 ![Desktop storefront preview](docs/screenshots/desktop.png)
 
 [Mobile preview](docs/screenshots/mobile.png)
@@ -74,8 +76,10 @@ See [the implementation plan](docs/ANDROID-BIOCOMPONENTS-PLAN.md), [visual direc
 ## Deployment and course submission
 
 Vercel configuration uses pnpm build, the dist output and SPA deep-link rewrites while excluding data/assets.
-Public deployment awaits Vercel team access. Do not treat local verification as a deployed-site check.
-The working branch is state-management_molniagrom and the intended PR base is state-management. Leave the PR open.
+The public storefront is https://android-biocomponents.vercel.app/. The Vercel project uses Node.js 24.x
+and the production branch state-management_molniagrom. Pull request #3 targets state-management and remains open.
+Run pnpm e2e:deployed to check the live site, or set PLAYWRIGHT_BASE_URL to an HTTPS deployment URL.
+See [Vercel setup](docs/VERCEL-SETUP.md) for the verified account/project configuration.
 
 The original course requirements and assistant instructions are preserved. The student supplied product and
 architectural choices. At the student's explicit request, AI generated implementation code, tests, documentation

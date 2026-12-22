@@ -1,5 +1,13 @@
 # Decision log — Mini-shop (Task 3)
 
+## 2026-12-22 — Vercel onboarding and production release
+
+- **Did:** Followed the user's requested Vercel setup guide, retained the existing plugin guidance, added the official user-wide MCP endpoint, and verified successful CLI login as molniagrom. The user completed both device authorisation and the separate MCP OAuth consent for android-biocomponents.
+- **Decision & justification:** Retained project-only MCP permission. Created the new storefront project in the confirmed team, pinned Node24 instead of detected Node26, and changed the production branch from main to state-management_molniagrom so unrelated course branches cannot replace the storefront.
+- **Verification:** All 24 E2E scenarios passed against the staged remote Node24 build before promotion. Verified anonymous direct-route access, correct JSON/SVG content types, and public HTTP 200 at https://android-biocomponents.vercel.app/.
+- **Configuration:** Production is public, previews retain Vercel authentication. Added pnpm e2e:deployed for repeatable hosted checks. MCP setup is global and OAuth succeeded, while a live MCP tool call in this already-running chat is not claimed. Existing app-connector authorisation is separate from the new connection.
+- **AI usage:** Account consent was completed by the user. AI performed configuration, publication, checks and documentation. No credential material was read or committed.
+
 ## 2026-12-22 — Remote checks and narrow-cart review
 
 - **Did:** Created draft PR #3 into state-management, observed successful check/e2e jobs in GitHub Actions run 51073875075, and extended responsive verification to populated Russian carts at 320px.

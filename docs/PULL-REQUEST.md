@@ -7,7 +7,7 @@ last unit removes it, and totals use integer cents with independent USD/EUR pric
 - [Task](https://github.com/rolling-scopes-school/rs-react-setup/blob/state-management/docs/TASK.md)
 - [Mentor review](https://github.com/rolling-scopes-school/tasks/blob/master/react/modules/tasks/mentors-review-sessions/task-3-state-management.md)
 - Branch is state-management_molniagrom and base is state-management. Leave this PR open.
-- Deployment awaits Vercel team-access approval after a verified API 403. This draft is not ready for final cross-check submission.
+- [Live deployment](https://android-biocomponents.vercel.app/) uses Node24 and production branch state-management_molniagrom.
 
 ## Screenshots
 
@@ -26,11 +26,10 @@ last unit removes it, and totals use integer cents with independent USD/EUR pric
 - [x] Safe cart persistence and partial recovery — 5/5
 - [x] Unit tests and coverage above thresholds — 10/10
 - [x] Playwright journeys against build plus preview — 15/15
-- [ ] Public deployment and live URL. The deployment penalty applies until completed.
+- [x] Public deployment and live URL, verified without Vercel login.
 
-Functional self-assessment is provisional 100/100 before penalties and independent review. This does
-not claim a final score of 100 while deployment remains unfinished. Student understanding and authorship
-are evaluated separately. Latest explicit requirements select modular architecture and 1 to 0 removal.
+Functional self-assessment is provisional 100/100 before independent review. Student understanding and
+authorship are evaluated separately. Latest explicit requirements select modular architecture and 1 to 0 removal.
 
 ## Verification and adversarial review
 
@@ -45,6 +44,10 @@ cover those fixes. Detailed evidence, assumptions and limitations are in docs/RE
 
 The same-origin local products.json is the real catalogue endpoint. Original SVG illustrations and
 self-hosted fonts keep the store independent of external media services.
+
+All 24 E2E scenarios also passed against the remote Node24 Vercel deployment before promotion. HTTPS
+requests verified anonymous access, direct routes, JSON catalogue delivery and SVG assets. The deployed
+test suite can be repeated with pnpm e2e:deployed.
 
 ## AI assistance
 
