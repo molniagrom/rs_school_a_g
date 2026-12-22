@@ -82,15 +82,15 @@ versions reset with notification. Review selection is an intentional agreed demo
 
 ## External completion evidence
 
-Draft PR [#3](https://github.com/molniagrom/rs_school_a_g/pull/3) targets state-management. GitHub Actions
-[run 51073875075](https://github.com/molniagrom/rs_school_a_g/actions/runs/51073875075) passed both check
-and e2e jobs for the initial submitted implementation. Subsequent review refinements require their own green
-run before completion is claimed. Node20 action deprecation annotations were addressed by using official
-Node24 action releases, preserving all existing quality gates.
+Draft PR [#3](https://github.com/molniagrom/rs_school_a_g/pull/3) targets state-management and has no merge conflicts.
+GitHub Actions [run 51074532767](https://github.com/molniagrom/rs_school_a_g/actions/runs/51074532767)
+passed check and e2e for implementation commit 5634967, including the final narrow-cart refinements.
+The corresponding push workflow also passed. Node20 action deprecation annotations were addressed by
+using official Node24 action releases, preserving all existing quality gates.
 
 Vercel publication is awaiting the connection's team-access approval after a verified 403. A consent link was
-requested through the official integration. No live deployment has been claimed. GitHub PR and remote CI
-status must be recorded once created and observed. The mentor preparation guide exists, while an actual
+requested through the official integration. No live deployment has been claimed. The local Vercel CLI also
+has no saved credentials, so it cannot publish independently of user authorisation. The mentor preparation guide exists, while an actual
 student rehearsal and live session cannot be inferred from automated checks.
 
 AI authored implementation, tests, documentation and illustration generation at the student's request.
