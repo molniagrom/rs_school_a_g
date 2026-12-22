@@ -1,0 +1,36 @@
+.control {
+  display: flex;
+  height: 48px;
+  border: 1px solid var(--control-border);
+  align-items: center;
+  justify-content: space-between;
+  width: 100%;
+}
+.control button {
+  flex: 1;
+  min-width: 44px;
+  border: none;
+  font-size: 21px;
+  height: 46px;
+  padding-block: 0;
+}
+.control output {
+  min-width: 40px;
+  text-align: center;
+  font: 14px var(--mono);
+}
+.adding button {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  font-size: 11px;
+  text-transform: uppercase;
+  letter-spacing: 0.14em;
+}
+.adding button span {
+  font-size: 23px;
+  font-weight: 300;
+}
+.control:hover {
+  border-color: var(--accent-brass);
+}

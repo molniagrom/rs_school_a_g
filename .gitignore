@@ -29,5 +29,7 @@ pnpm-debug.log*
 
 playwright-report
 test-results
+artifacts
+.vercel
 # Playwright MCP output (screenshots, traces)
 /.playwright-mcp

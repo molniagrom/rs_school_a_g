@@ -2,6 +2,7 @@ name: CI
 
 on:
   push:
+  pull_request:
 
 permissions:
   contents: read
@@ -20,6 +21,7 @@ jobs:
       - name: Coaching harness integrity
         run: pnpm verify:harness
       - run: pnpm lint
+      - run: pnpm typecheck
       - run: pnpm format
       - run: pnpm coverage
       - run: pnpm build
