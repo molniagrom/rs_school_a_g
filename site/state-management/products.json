@@ -1,0 +1,140 @@
+[
+  {
+    "id": "thirium-regulator",
+    "code": "TR-400",
+    "name": {
+      "en": "Thirium regulator",
+      "ru": "Регулятор тириума"
+    },
+    "description": {
+      "en": "A new rhythm. A precisely balanced core for a life without interruption.",
+      "ru": "Новый ритм. Точно сбалансированное ядро для жизни без остановок."
+    },
+    "category": {
+      "en": "Circulatory systems",
+      "ru": "Системы циркуляции"
+    },
+    "prices": {
+      "USD": 248000,
+      "EUR": 229000
+    },
+    "stock": 8,
+    "rating": 4.9,
+    "image": "/images/thirium-regulator.svg"
+  },
+  {
+    "id": "optic-module",
+    "code": "OM-210",
+    "name": {
+      "en": "Optic module",
+      "ru": "Оптический модуль"
+    },
+    "description": {
+      "en": "See every detail. Adaptive optics with exceptional low-light sensitivity.",
+      "ru": "Замечайте каждую деталь. Адаптивная оптика с высокой чувствительностью."
+    },
+    "category": {
+      "en": "Sensory systems",
+      "ru": "Сенсорные системы"
+    },
+    "prices": {
+      "USD": 89500,
+      "EUR": 82900
+    },
+    "stock": 5,
+    "rating": 4.8,
+    "image": "/images/optic-module.svg"
+  },
+  {
+    "id": "neural-core",
+    "code": "NC-900",
+    "name": {
+      "en": "Neural core",
+      "ru": "Нейронное ядро"
+    },
+    "description": {
+      "en": "Clarity, reimagined. A compact architecture for a world of possibilities.",
+      "ru": "Новая ясность. Компактная архитектура для мира возможностей."
+    },
+    "category": {
+      "en": "Neural systems",
+      "ru": "Нейронные системы"
+    },
+    "prices": {
+      "USD": 369000,
+      "EUR": 339000
+    },
+    "stock": 3,
+    "rating": 5,
+    "image": "/images/neural-core.svg"
+  },
+  {
+    "id": "tactile-hand",
+    "code": "TH-120",
+    "name": {
+      "en": "Tactile hand",
+      "ru": "Тактильная кисть"
+    },
+    "description": {
+      "en": "Strength meets sensitivity. Calibrated articulation, down to the finest touch.",
+      "ru": "Сила и чувствительность. Точная артикуляция для самых тонких прикосновений."
+    },
+    "category": {
+      "en": "Motor systems",
+      "ru": "Двигательные системы"
+    },
+    "prices": {
+      "USD": 124900,
+      "EUR": 115000
+    },
+    "stock": 6,
+    "rating": 4.9,
+    "image": "/images/tactile-hand.svg"
+  },
+  {
+    "id": "audio-processor",
+    "code": "AP-330",
+    "name": {
+      "en": "Audio processor",
+      "ru": "Аудиопроцессор"
+    },
+    "description": {
+      "en": "A quieter kind of precision. Hear the details that make a moment.",
+      "ru": "Тихая точность. Услышьте детали, из которых складывается мгновение."
+    },
+    "category": {
+      "en": "Sensory systems",
+      "ru": "Сенсорные системы"
+    },
+    "prices": {
+      "USD": 64500,
+      "EUR": 59900
+    },
+    "stock": 10,
+    "rating": 4.7,
+    "image": "/images/audio-processor.svg"
+  },
+  {
+    "id": "spinal-interface",
+    "code": "SI-700",
+    "name": {
+      "en": "Spinal interface",
+      "ru": "Спинальный интерфейс"
+    },
+    "description": {
+      "en": "Move with intention. Seamless coordination from thought to motion.",
+      "ru": "Движение с намерением. Точная координация от мысли до действия."
+    },
+    "category": {
+      "en": "Motor systems",
+      "ru": "Двигательные системы"
+    },
+    "prices": {
+      "USD": 189000,
+      "EUR": 175000
+    },
+    "stock": 0,
+    "rating": 4.8,
+    "image": "/images/spinal-interface.svg"
+  }
+]
