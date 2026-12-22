@@ -15,7 +15,7 @@ export const productSchema = z.object({
   }),
   stock: z.number().int().min(0).max(999),
   rating: z.number().min(0).max(5),
-  image: z.string().regex(/^\/images\/[a-z0-9-]+\.svg$/u),
+  image: z.string().regex(/^\/images\/[a-z0-9-]+\.jpeg$/u),
 });
 export const catalogSchema = z
   .array(productSchema)

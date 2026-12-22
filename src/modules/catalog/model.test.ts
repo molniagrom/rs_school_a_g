@@ -49,6 +49,9 @@ it('handles an interrupted network request', async () => {
   expect(store.getState().status).toBe('error');
 });
 it('rejects duplicate IDs, unsafe image paths and noninteger prices', () => {
+  expect(
+    catalogSchema.safeParse([{ ...products[0], image: '/images/optic-module.jpeg' }]).success,
+  ).toBe(true);
   expect(catalogSchema.safeParse([products[0], products[0]]).success).toBe(false);
   expect(catalogSchema.safeParse([{ ...products[0], image: 'https://example.com' }]).success).toBe(
     false,

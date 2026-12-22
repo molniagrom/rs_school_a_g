@@ -33,7 +33,7 @@ function ProductMedia({ product, index }: { product: Product; index: number }) {
           alt={product.name[language]}
           loading="lazy"
           width="480"
-          height="600"
+          height="360"
         />
       </Link>
       <span className={styles.mediaCaption}>

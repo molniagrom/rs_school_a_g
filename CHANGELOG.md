@@ -1,5 +1,20 @@
 # Decision log — Mini-shop (Task 3)
 
+## 2026-12-22 — Adversarial review of product photos
+
+- **Did:** Reviewed product-image display, lazy loading, saved state and project previews. Changed cart thumbnails to show full landscape photos, removed obsolete favourite IDs after a successful catalogue load, updated README screenshots, and added an E2E check that loads all eight product images.
+- **Decision & justification:** The student requested an adversarial review and fixes. The saved-state repair waits for a successful catalogue response so a temporary request failure cannot discard favourites.
+- **Verification:** Typecheck, lint, format, diff check, 44 unit tests and 25 Chromium E2E tests pass. The E2E run used port 4174 because 4173 was occupied.
+- **AI usage:** AI reviewed and implemented the fixes at the student's request.
+- **Skills used:** code-reviewer.
+
+## 2026-12-22 — Product photography and catalogue
+
+- **Did:** Moved the eight supplied JPEGs to `public/images`, replaced product imagery and hero imagery, added synthetic heart, prosthetic leg and LED module cards, and removed the spinal interface card at the student's request. Updated the catalogue generator, schema and presentation styles.
+- **Decision & justification:** The student requested that each supplied component photo appear as a product and explicitly removed the spinal interface. Prices, stock and ratings for the three new fictional products are provisional content supplied by AI.
+- **Verification:** Build, lint, format, 43 unit tests and 24 Chromium E2E tests pass. All eight catalogue image paths resolve. E2E ran on port 4174 because port 4173 was occupied.
+- **AI usage:** AI made the catalogue, image and test changes at the student's request.
+
 ## 2026-12-22 — Final hosted verification and branch isolation
 
 - **Did:** Verified automatic production deployment from commit 75a5e20 and reran all 24 E2E scenarios successfully against the stable public URL. PR #3 is ready for review with passing check/e2e jobs.

@@ -17,9 +17,9 @@
 .media img {
   width: 100%;
   height: auto;
-  aspect-ratio: 4/5;
+  aspect-ratio: 4/3;
   display: block;
-  object-fit: cover;
+  object-fit: contain;
   transition: transform 400ms;
 }
 .media a:hover img {

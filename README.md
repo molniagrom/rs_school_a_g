@@ -6,7 +6,7 @@
 
 [Mobile preview](docs/screenshots/mobile.png)
 
-A fictional android component atelier inspired by the industrial world of Detroit. Browse six components,
+A fictional android component atelier inspired by the industrial world of Detroit. Browse eight components,
 save favourites, build a cart and review the selection in place. The storefront supports EN/RU, independent
 USD/EUR prices and light/dark themes. It accepts no orders or payments.
 

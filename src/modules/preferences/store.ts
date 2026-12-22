@@ -16,6 +16,7 @@ type PreferenceState = Preferences & {
   setLanguage: (language: Language) => void;
   setCurrency: (currency: Currency) => void;
   toggle: (id: string) => void;
+  reconcile: (productIds: string[]) => void;
 };
 const defaults: Preferences = { language: 'en', currency: 'USD', favourites: [] };
 export function createPreferenceStore(source: BrowserStorage = browserStorage()) {
@@ -33,6 +34,12 @@ export function createPreferenceStore(source: BrowserStorage = browserStorage())
               ? favourites.filter((value) => value !== id)
               : [...favourites, id],
           });
+        },
+        reconcile: (productIds) => {
+          const available = new Set(productIds);
+          const favourites = get().favourites;
+          const retained = favourites.filter((id) => available.has(id));
+          if (retained.length !== favourites.length) set({ favourites: retained });
         },
       }),
       {

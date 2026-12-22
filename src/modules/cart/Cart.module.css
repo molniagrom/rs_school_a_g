@@ -10,7 +10,7 @@
   border-bottom: 1px solid var(--border-subtle);
 }
 .row img {
-  object-fit: cover;
+  object-fit: contain;
   background: var(--bg-media);
 }
 .rowBody {

@@ -70,6 +70,6 @@ The latest request selects modular architecture and removal at quantity zero. Sm
 base uses the semantic --accent-text value #745625, after automated testing measured only 4.02:1 for the
 original #8C6A32 pair. Primary fills keep their original token. Error text on dark surfaces uses #D88E7E.
 
-The six component images and hero are original SVG illustrations generated locally, with layered metal/glass
-gradients and dark studio backgrounds. Photographic assets were replaced with this self-contained artwork
-as an implementation assumption. Fonts are Oswald, Manrope and JetBrains Mono, bundled locally.
+The eight catalogue products use locally stored JPEG photographs supplied by the student. The hero and About
+page use the thirium regulator photo. The product photos retain their full composition inside catalogue cards.
+Fonts are Oswald, Manrope and JetBrains Mono, bundled locally.

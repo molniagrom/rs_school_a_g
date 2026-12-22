@@ -29,10 +29,10 @@ export function Hero() {
       </div>
       <div className={styles.heroMedia}>
         <img
-          src="/images/hero.svg"
+          src="/images/thirium-regulator.jpeg"
           alt={t(
-            'Precision android heart assembly in a dark industrial studio',
-            'Высокоточный сердечный модуль андроида в индустриальной студии',
+            'Thirium regulator in a dark industrial studio',
+            'Регулятор тириума в тёмной индустриальной студии',
           )}
           width="760"
           height="800"

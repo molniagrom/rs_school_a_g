@@ -1,5 +1,28 @@
 import { test, expect } from './fixtures';
 
+test('loads every product photo and excludes the removed component', async ({ shop, page }) => {
+  await shop.open();
+  await expect(page.getByRole('article')).toHaveCount(8);
+  await expect(shop.card('Spinal interface')).toHaveCount(0);
+  for (const name of [
+    'Thirium regulator',
+    'Optic module',
+    'Neural core',
+    'Tactile hand',
+    'Audio processor',
+    'Synthetic heart',
+    'Prosthetic leg',
+    'LED module',
+  ]) {
+    const photo = shop.card(name).getByRole('img', { name });
+    await photo.scrollIntoViewIfNeeded();
+    await expect(photo).toHaveJSProperty('complete', true);
+    expect(await photo.evaluate((image: HTMLImageElement) => image.naturalWidth)).toBeGreaterThan(
+      0,
+    );
+  }
+});
+
 test('adds, updates quantities and preserves cart during navigation and reload', async ({
   shop,
   page,

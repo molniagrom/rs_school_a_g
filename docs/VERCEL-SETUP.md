@@ -57,7 +57,7 @@ check a staged build instead. This uses the same Page Objects and scenarios as l
 tests, with no local web server. Deployment-test output is ignored by Git.
 
 Anonymous requests confirm HTTP 200 for the home page, direct product/cart/favourites routes, products.json
-and hero.svg. The JSON and image paths retain their own content types through SPA rewrites.
+and the original hero.svg. Current catalogue JPEGs and JSON retain their own content types through SPA rewrites.
 
 ## Mentor preparation
 

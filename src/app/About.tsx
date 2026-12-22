@@ -14,7 +14,7 @@ export function About() {
         )}
       </p>
       <img
-        src="/images/hero.svg"
+        src="/images/thirium-regulator.jpeg"
         alt={t('Thirium regulator assembly', 'Сборка регулятора тириума')}
       />
       <h2>{t('An independent vision of 2038.', 'Независимый взгляд на 2038 год.')}</h2>

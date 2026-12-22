@@ -28,14 +28,17 @@ async function open(path = '/') {
   return { runtime, user: userEvent.setup() };
 }
 
-it('shows real product cards, details, out-of-stock controls and About', async () => {
+it('shows the updated product cards, details and About', async () => {
   const { user } = await open();
-  expect(screen.getAllByRole('article')).toHaveLength(6);
-  expect(
-    within(screen.getByRole('article', { name: 'Spinal interface' })).getByRole('button', {
-      name: /Add to cart/u,
-    }),
-  ).toBeDisabled();
+  expect(screen.getAllByRole('article')).toHaveLength(8);
+  expect(screen.queryByRole('article', { name: 'Spinal interface' })).not.toBeInTheDocument();
+  for (const name of ['Synthetic heart', 'Prosthetic leg', 'LED module']) {
+    expect(screen.getByRole('article', { name })).toBeInTheDocument();
+  }
+  expect(screen.getByRole('img', { name: 'Optic module' })).toHaveAttribute(
+    'src',
+    '/images/optic-module.jpeg',
+  );
   await user.click(screen.getByRole('link', { name: 'View Optic module' }));
   expect(screen.getByRole('heading', { name: 'Optic module', level: 1 })).toBeInTheDocument();
   await user.click(screen.getByRole('link', { name: 'Our philosophy' }));
@@ -84,7 +87,7 @@ it('removes a row with its dedicated remove action', async () => {
   await user.click(screen.getByRole('button', { name: 'Remove Optic module' }));
   expect(screen.getByRole('heading', { name: 'A clean slate.' })).toBeInTheDocument();
   await user.click(screen.getByRole('link', { name: /Explore components/u }));
-  expect(screen.getAllByRole('article')).toHaveLength(6);
+  expect(screen.getAllByRole('article')).toHaveLength(8);
 });
 
 it('saves favourites, translates products and switches fixed currency prices', async () => {
@@ -105,14 +108,14 @@ it('saves favourites, translates products and switches fixed currency prices', a
 it('renders empty favourites and returns to the collection', async () => {
   const { user } = await open('/favourites');
   await user.click(screen.getByRole('link', { name: /Explore collection/u }));
-  expect(screen.getAllByRole('article')).toHaveLength(6);
+  expect(screen.getAllByRole('article')).toHaveLength(8);
 });
 
 it.each(['/unknown', '/products/missing'])('handles a missing page or product %s', async (path) => {
   const { user } = await open(path);
   expect(screen.getByRole('heading', { name: 'Beyond the blueprint.' })).toBeInTheDocument();
   await user.click(screen.getByRole('link', { name: /Back to collection/u }));
-  expect(screen.getAllByRole('article')).toHaveLength(6);
+  expect(screen.getAllByRole('article')).toHaveLength(8);
 });
 
 it('preserves recovered IDs on request failure and retries without losing the cart', async () => {

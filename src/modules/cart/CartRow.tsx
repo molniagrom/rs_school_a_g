@@ -18,7 +18,7 @@ export function CartRow({
   return (
     <article className={styles.row} aria-label={product.name[language]}>
       <Link to={`/products/${product.id}`} onClick={onNavigate}>
-        <img src={product.image} alt={product.name[language]} width="88" height="108" />
+        <img src={product.image} alt={product.name[language]} width="88" height="66" />
       </Link>
       <div className={styles.rowBody}>
         <span className="eyebrow">{product.code}</span>

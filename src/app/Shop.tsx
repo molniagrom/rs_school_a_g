@@ -41,12 +41,16 @@ function Shell() {
   const products = useCatalog((state) => state.products);
   const status = useCatalog((state) => state.status);
   const reconcile = useCart((state) => state.reconcile);
+  const reconcileFavourites = usePreferences().reconcile;
   useEffect(() => {
     void load();
   }, [load]);
   useEffect(() => {
     if (status === 'ready') reconcile(products);
   }, [status, products, reconcile]);
+  useEffect(() => {
+    if (status === 'ready') reconcileFavourites(products.map((product) => product.id));
+  }, [status, products, reconcileFavourites]);
   return (
     <>
       <a href="#main" className="skip-link">

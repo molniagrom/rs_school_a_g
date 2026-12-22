@@ -29,3 +29,12 @@ it('uses safe defaults for corrupted preferences', () => {
   );
   expect(store.getState()).toMatchObject({ language: 'en', currency: 'USD', favourites: [] });
 });
+it('removes favourites for products no longer in the loaded catalogue', () => {
+  const storage = memoryStorage();
+  const store = createPreferenceStore(storage);
+  store.getState().toggle('spinal-interface');
+  store.getState().toggle('optic-module');
+  store.getState().reconcile(['optic-module']);
+  expect(store.getState().favourites).toEqual(['optic-module']);
+  expect(createPreferenceStore(storage).getState().favourites).toEqual(['optic-module']);
+});
