@@ -36,7 +36,7 @@ are evaluated separately. Latest explicit requirements select modular architectu
 
 pnpm verify:harness, pnpm typecheck, pnpm lint, pnpm format and pnpm build pass. pnpm test and pnpm coverage
 pass with 43 tests across 7 files. Coverage is 98.40% statements, 95.00% branches, 97.40% functions and
-98.68% lines. pnpm e2e passes 23 Chromium tests. Both theme catalogues and populated cart dialogs pass
+98.68% lines. pnpm e2e passes 24 Chromium tests. Both theme catalogues and populated cart dialogs pass
 automated axe checks under selected WCAG A/AA tags. Overflow is tested at widths 320, 390, 820 and 1440.
 
 Adversarial review corrected early writes during hydration reporting, a synchronous-request Retry race,

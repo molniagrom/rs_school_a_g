@@ -1,5 +1,12 @@
 # Decision log — Mini-shop (Task 3)
 
+## 2026-12-22 — Remote checks and narrow-cart review
+
+- **Did:** Created draft PR #3 into state-management, observed successful check/e2e jobs in GitHub Actions run 51073875075, and extended responsive verification to populated Russian carts at 320px.
+- **Decision & justification:** Kept the PR in draft because Vercel publication still requires team-access consent after a verified 403. Used smaller mobile cart tracks to avoid fixed-width overflow, and updated deprecated Node20 Actions to verified official Node24 releases.
+- **Verification:** The revised local browser suite passes 24 tests. Application/E2E typechecks and lint pass. Unit coverage remains 98.40/95.00/97.40/98.68 across 43 tests. Remote CI for the latest commit will be observed separately.
+- **AI usage:** Implementation and review refinements were authored by AI under the student's explicit request, with full disclosure in the PR.
+
 ## 2026-12-22 — Implementation and adversarial review
 
 - **Did:** At the student's explicit request, AI implemented the modular storefront, domain stores, safe persistence, theme, translations, fixed currency prices, favourites, original SVG artwork and automated tests. Added deployment configuration and mentor preparation material.

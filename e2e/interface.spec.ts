@@ -1,4 +1,30 @@
 import { test, expect } from './fixtures';
+
+test('fits a populated Russian cart, drawer and review at 320px', async ({ page, shop }) => {
+  await page.setViewportSize({ width: 320, height: 800 });
+  await shop.open();
+  await shop.add('Thirium regulator');
+  await shop.add();
+  await shop.openCart();
+  await page.getByRole('combobox', { name: 'Language' }).selectOption('ru');
+  expect(await page.evaluate(() => document.documentElement.scrollWidth <= window.innerWidth)).toBe(
+    true,
+  );
+  await page.getByRole('button', { name: /Просмотреть подборку/u }).click();
+  expect(
+    await page
+      .getByRole('dialog')
+      .evaluate((element) => element.scrollWidth <= element.clientWidth),
+  ).toBe(true);
+  await page.keyboard.press('Escape');
+  await page.getByRole('button', { name: 'Открыть корзину (2)' }).click();
+  expect(
+    await page
+      .getByRole('dialog')
+      .evaluate((element) => element.scrollWidth <= element.clientWidth),
+  ).toBe(true);
+  await page.screenshot({ path: 'artifacts/cart-320-ru.png' });
+});
 test('Escape closes the native drawer and returns focus to its trigger', async ({ shop, page }) => {
   await shop.open();
   const trigger = page.getByRole('button', { name: 'Open cart (0)' });

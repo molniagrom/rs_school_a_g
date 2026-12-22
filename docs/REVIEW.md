@@ -35,6 +35,11 @@ review, not proof that every possible defect is absent.
 
 ## Reviewed failure boundaries
 
+A further responsive review identified that the original fixed cart-row tracks could overflow a narrow
+320px screen. Use 64px/minmax(0,1fr)/32px tracks, smaller gaps and shrinkable content on mobile. The added
+Russian populated-cart test verifies the page, drawer and selection-review dialog at 320px, bringing the
+browser suite to 24 passing tests.
+
 Review covered malformed JSON, unsupported versions, invalid quantities and IDs, mismatched entry keys,
 independent store instances, partial hydration, writes denied by storage, missing or zero-stock products,
 exact money totals, repeated add, invalid action inputs, concurrent load/Retry, and route changes.
@@ -57,7 +62,7 @@ POM locators use accessible roles/names scoped to named product articles rather 
 | Function coverage       | 97.40%                                                                                                 |
 | Line coverage           | 98.68%                                                                                                 |
 | pnpm build              | Pass, production Vite output generated                                                                 |
-| pnpm e2e                | 23 Chromium tests pass against build plus preview                                                      |
+| pnpm e2e                | 24 Chromium tests pass against build plus preview                                                      |
 | Automated accessibility | No axe violations under the selected WCAG A/AA tags in either catalogue theme or populated cart dialog |
 | Responsive checks       | No horizontal overflow at widths 320, 390, 820 and 1440, including Russian UI                          |
 | Visual inspection       | Desktop and mobile dark screenshots inspected, both theme captures generated                           |
@@ -76,6 +81,12 @@ choices are Oswald, Manrope and JetBrains Mono. Version 1 has no historical form
 versions reset with notification. Review selection is an intentional agreed demo feature without payment.
 
 ## External completion evidence
+
+Draft PR [#3](https://github.com/molniagrom/rs_school_a_g/pull/3) targets state-management. GitHub Actions
+[run 51073875075](https://github.com/molniagrom/rs_school_a_g/actions/runs/51073875075) passed both check
+and e2e jobs for the initial submitted implementation. Subsequent review refinements require their own green
+run before completion is claimed. Node20 action deprecation annotations were addressed by using official
+Node24 action releases, preserving all existing quality gates.
 
 Vercel publication is awaiting the connection's team-access approval after a verified 403. A consent link was
 requested through the official integration. No live deployment has been claimed. GitHub PR and remote CI
